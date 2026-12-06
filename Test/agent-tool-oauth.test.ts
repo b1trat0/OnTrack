@@ -41,14 +41,12 @@ test('every OAuth-gated tool names the provider the gate compares against', () =
   }
 })
 
-test('the email tools pass the OAuth gate, so Connect Gmail is reachable', () => {
+test('the email tool passes the OAuth gate, so Connect Gmail is reachable', () => {
   assert.equal(isGmailOAuthTool(byId('email_read')), true)
-  assert.equal(isGmailOAuthTool(byId('email_send')), true)
 })
 
 test('a tool with no OAuth provider fails the gate', () => {
-  assert.equal(isGmailOAuthTool(byId('web_fetch')), false)
-  assert.equal(isGmailOAuthTool(byId('summarize')), false)
+  assert.equal(isGmailOAuthTool(byId('news_read')), false)
 })
 
 test('a wrong-case provider id fails the gate, which is the bug that shipped', () => {

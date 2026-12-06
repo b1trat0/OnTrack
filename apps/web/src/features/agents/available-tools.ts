@@ -26,6 +26,13 @@ export type ToolDef = {
   oauthProvider?: string
 }
 
+/**
+ * Only tools the runner actually executes are listed here.
+ *
+ * The runner gathers context from exactly two sources: Gmail (`email_read`) and
+ * news (`news_read`). Other catalogue entries used to be offered but were never
+ * read at run time, so they promised capabilities the agent did not have.
+ */
 export const AVAILABLE_TOOLS: ToolDef[] = [
   {
     id: 'email_read',
@@ -35,26 +42,7 @@ export const AVAILABLE_TOOLS: ToolDef[] = [
     requiresOAuth: true,
     oauthProvider: GMAIL_OAUTH_PROVIDER,
   },
-  {
-    id: 'email_send',
-    name: 'Send Emails',
-    description: 'Send emails on your behalf',
-    category: 'communication',
-    requiresOAuth: true,
-    oauthProvider: GMAIL_OAUTH_PROVIDER,
-  },
-  { id: 'web_fetch', name: 'Web Fetch', description: 'Fetch and read web page content', category: 'data' },
   { id: 'news_read', name: 'Read News', description: 'Read latest news articles', category: 'data' },
-  { id: 'job_search', name: 'Job Search', description: 'Search for job listings', category: 'data' },
-  { id: 'notes_read', name: 'Read Notes', description: 'Read your notes', category: 'data' },
-  { id: 'calendar_read', name: 'Read Calendar', description: 'Read calendar events', category: 'productivity' },
-  { id: 'diary_read', name: 'Read Diary', description: 'Read diary entries', category: 'data' },
-  { id: 'note_write', name: 'Write Note', description: 'Create or update notes', category: 'productivity' },
-  { id: 'calendar_write', name: 'Write Calendar', description: 'Create or update calendar events', category: 'productivity' },
-  { id: 'task_move', name: 'Move Task', description: 'Move tasks between columns', category: 'productivity' },
-  { id: 'message_inbox', name: 'Message Inbox', description: 'Check agent message inbox', category: 'communication' },
-  { id: 'summarize', name: 'Summarize', description: 'Summarize content using AI', category: 'ai' },
-  { id: 'classify', name: 'Classify', description: 'Classify content using AI', category: 'ai' },
 ]
 
 export const CATEGORY_LABELS: Record<ToolCategory, string> = {

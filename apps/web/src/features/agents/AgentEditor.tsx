@@ -42,6 +42,8 @@ const PREFERENCE_SUGGESTIONS = [
 
 const ROLES = ['Coach', 'Reminder', 'Tracker', 'Listener', 'Nagger', 'Summarizer', 'Curator', 'Planner']
 
+const AVAILABLE_TOOL_IDS = new Set(AVAILABLE_TOOLS.map((tool) => tool.id))
+
 /** Server template icons are display names; map them to the editor's keys. */
 const TEMPLATE_ICON_KEYS: Record<string, AgentIconKey> = {
   mail: 'mail',
@@ -74,10 +76,14 @@ export function AgentEditor({ open, initial, template, onClose, onSave }: AgentE
   )
   const [preferences, setPreferences] = useState<string[]>(initial?.preferences ?? [])
 
-  const [enabledTools, setEnabledTools] = useState<string[]>(
-    initial?.tools?.filter((tool) => tool.enabled).map((tool) => tool.toolName) ??
+  // Drop tool names that were removed from the registry; legacy AgentTool rows
+  // would otherwise be sent back on save and rejected as unknown tools.
+  const [enabledTools, setEnabledTools] = useState<string[]>(() =>
+    (
+      initial?.tools?.filter((tool) => tool.enabled).map((tool) => tool.toolName) ??
       template?.defaultTools ??
       []
+    ).filter((toolId) => AVAILABLE_TOOL_IDS.has(toolId))
   )
   const [modelKeyId, setModelKeyId] = useState<string>(initial?.modelKeyId ?? '')
   const [maxTokens, setMaxTokens] = useState(initial?.maxTokens ?? 2000)

@@ -29,7 +29,7 @@ describe('agents API', () => {
     const updated = await request(`/api/agents/${agent.id}`, {
       method: 'PATCH',
       token: session.accessToken,
-      body: { tools: ['summarize'] },
+      body: { tools: ['email_read'] },
     })
     expect(updated.status).toBe(200)
 
@@ -37,7 +37,7 @@ describe('agents API', () => {
       token: session.accessToken,
     })
     const rows = (await tools.json()).data
-    expect(rows.find((row: { toolName: string }) => row.toolName === 'summarize').enabled).toBe(true)
+    expect(rows.find((row: { toolName: string }) => row.toolName === 'email_read').enabled).toBe(true)
     expect(rows.find((row: { toolName: string }) => row.toolName === 'news_read').enabled).toBe(false)
   })
 

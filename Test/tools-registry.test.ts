@@ -2,8 +2,11 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { TOOL_REGISTRY, listAvailableTools } from '../apps/backend/src/lib/tool-registry.ts'
 
-test('tool registry contains the 14 seed tools', () => {
-  assert.equal(TOOL_REGISTRY.length, 14)
+test('tool registry contains only the tools the runner executes', () => {
+  assert.deepEqual(
+    TOOL_REGISTRY.map((tool) => tool.name).sort(),
+    ['email_read', 'news_read']
+  )
 })
 
 test('tool names are unique', () => {

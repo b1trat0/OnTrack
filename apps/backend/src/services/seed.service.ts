@@ -15,7 +15,7 @@ const DEFAULT_TEMPLATES = [
       'Read my recent emails and provide a concise summary of the most important messages. Highlight action items, deadlines, and key updates. Group by priority.',
     defaultOutput: ['message'] as AgentOutputType[],
     sortOrder: 1,
-    defaultTools: ['email_read', 'summarize'],
+    defaultTools: ['email_read'],
     defaultSources: [],
   },
   {
@@ -30,7 +30,7 @@ const DEFAULT_TEMPLATES = [
       'Search for the latest job listings relevant to my profile and preferences. List the top opportunities with company name, role, and a direct link. Highlight the most promising matches.',
     defaultOutput: ['note'] as AgentOutputType[],
     sortOrder: 2,
-    defaultTools: ['web_fetch', 'note_write'],
+    defaultTools: [],
     defaultSources: [],
   },
   {
@@ -45,7 +45,7 @@ const DEFAULT_TEMPLATES = [
       'Fetch the latest tech and industry news. Provide a brief summary of each story, noting why it matters. Include links where available.',
     defaultOutput: ['message'] as AgentOutputType[],
     sortOrder: 3,
-    defaultTools: ['news_read', 'summarize'],
+    defaultTools: ['news_read'],
     defaultSources: ['hn'],
   },
 ]
@@ -139,7 +139,7 @@ These lines are hidden from your digest and shown to the user as proposed additi
     preferences: ['Keeps it short', 'Only valid action items'],
     sources: [],
     output: ['message'],
-    tools: ['email_read', 'classify', 'calendar_write', 'note_write', 'task_move'],
+    tools: ['email_read'],
     maxTokens: 2200,
   },
   {
@@ -174,7 +174,7 @@ A ranked bullet list (strongest first) ending with a short "3 strongest matches"
     preferences: ['Remote friendly', 'Verified links only'],
     sources: [],
     output: ['message', 'note'],
-    tools: ['job_search', 'web_fetch', 'note_write'],
+    tools: [],
     maxTokens: 2400,
   },
   {
@@ -209,7 +209,7 @@ A titled bullet list: **Story** — one-line summary — why it matters — link
     preferences: ['Software & AI', 'Top stories only'],
     sources: ['hn'],
     output: ['message', 'note'],
-    tools: ['news_read', 'web_fetch', 'summarize'],
+    tools: ['news_read'],
     maxTokens: 2000,
   },
 ]
