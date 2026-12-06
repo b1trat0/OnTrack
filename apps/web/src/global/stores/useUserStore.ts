@@ -90,7 +90,21 @@ export function subscribeAuthEvents(): void {
       const stored = localStorage.getItem('ontrack-user')
       const parsed = stored ? JSON.parse(stored).state : null
       const nextUser: AppUser | null = parsed?.user ?? null
-      const currentUser = useUserStore.getState().user
+      const nextStatus: AuthStatus = nextUser ? 'signedIn' : 'signedOut'
+      const current = useUserStore.getState()
+
+      // The persist middleware writes to localStorage on every setState, and
+      // Chromium emits a storage event even when the new value is identical.
+      // Applying an event without checking first bounces the same value between
+      // the main and dashboard windows forever (100% CPU, laggy input).
+      if (
+        current.status === nextStatus &&
+        JSON.stringify(current.user) === JSON.stringify(nextUser)
+      ) {
+        return
+      }
+
+      const currentUser = current.user
       // Another window may have switched accounts. localStorage is shared, but
       // this window's Zustand state is not, so reset it explicitly.
       if ((currentUser?.id ?? null) !== (nextUser?.id ?? null)) {
@@ -99,7 +113,7 @@ export function subscribeAuthEvents(): void {
       syncActiveUser(nextUser?.id ?? null)
       useUserStore.setState({
         user: nextUser,
-        status: nextUser ? 'signedIn' : 'signedOut',
+        status: nextStatus,
       })
     } catch {
       localStorage.removeItem('ontrack-user')
