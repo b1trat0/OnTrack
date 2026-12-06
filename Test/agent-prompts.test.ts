@@ -190,7 +190,7 @@ test('buildSystemPrompt includes the editable prompt document', () => {
   assert.match(out, /Always emit \[TASK\] lines\./)
 })
 
-test('buildSystemPrompt includes description, role, preferences and output', () => {
+test('buildSystemPrompt includes description, role, guidance tags and output', () => {
   const out = buildSystemPrompt(agent)
   assert.match(out, /Email Summarizer/)
   assert.match(out, /Email assistant/)

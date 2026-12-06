@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Bot, Brain, Bell, CalendarClock, Coffee, Feather, History, Inbox, Mail, Newspaper, Plus, Puzzle, Search, ShieldCheck, Sparkles, Trash2, Zap, Play, Loader2, Clock } from 'lucide-react'
+import { Bot, Brain, Bell, CalendarClock, Coffee, Feather, History, Inbox, Mail, Newspaper, Pencil, Plus, Puzzle, Search, ShieldCheck, Sparkles, Trash2, Zap, Play, Loader2, Clock } from 'lucide-react'
 import type { Agent, AgentTemplate } from '../../global/stores/useAgentsStore'
 import { useAgentsStore } from '../../global/stores/useAgentsStore'
 import { useAgentMessagesStore } from '../../global/stores/useAgentMessagesStore'
 import { useToastStore } from '../../global/stores/useToastStore'
-import Markdown from 'react-markdown'
 import { AgentEditor } from './AgentEditor'
 import { TemplateGallery } from './TemplateGallery'
 import { AgentInbox } from './AgentInbox'
@@ -184,7 +183,7 @@ export function AgentsPage() {
         <div className="min-w-0">
           <h1 className="text-2xl font-bold tracking-tight">Agents</h1>
           <p className="text-sm text-(--text-muted)">
-            Little helpers you can shape. Give each one a name, a job, and preferences.
+            Little helpers you can shape: a name, a role, and a job to do.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -240,27 +239,33 @@ export function AgentsPage() {
                 const Icon = AGENT_ICONS[agent.icon as AgentIconKey] ?? Bot
                 const isRunning = runningAgentId === agent.id
                 const isAnotherRunning = runningAgentId !== null && !isRunning
+                const tags = agent.preferences
 
                 return (
                   <Card key={agent.id} className="flex min-w-0 flex-col p-5">
                     <div className="flex items-start gap-3">
                       <span
-                        className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl"
+                        className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl"
                         style={{
                           backgroundColor: 'color-mix(in srgb, ' + agent.color + ' 18%, transparent)',
                           color: agent.color,
                         }}
                       >
-                        <Icon size={22} />
+                        <Icon size={20} />
                       </span>
                       <div className="min-w-0 flex-1">
                         <h2 className="truncate font-semibold">{agent.name}</h2>
-                        <p className="text-xs font-medium" style={{ color: agent.color }}>
-                          {agent.role}
-                        </p>
+                        <p className="truncate text-xs text-(--text-muted)">{agent.role}</p>
                       </div>
                       <div className="flex gap-1">
-                        <IconButton icon={Puzzle} label="Edit agent" onClick={() => { setTemplateForEditor(null); setEditing(agent) }} />
+                        <IconButton
+                          icon={Pencil}
+                          label="Edit agent"
+                          onClick={() => {
+                            setTemplateForEditor(null)
+                            setEditing(agent)
+                          }}
+                        />
                         <IconButton icon={History} label="View run history" onClick={() => setHistoryId(agent.id)} />
                         <IconButton
                           icon={Trash2}
@@ -271,78 +276,60 @@ export function AgentsPage() {
                       </div>
                     </div>
 
-                    {agent.description.trim() ? (
-                      <div className="markdown mt-3 min-w-0 flex-1 line-clamp-2">
-                        <Markdown>{agent.description}</Markdown>
-                      </div>
-                    ) : (
-                      <p className="mt-3 flex-1 text-sm text-(--text-muted)">No system prompt yet.</p>
-                    )}
-
-                    {agent.tools && agent.tools.length > 0 ? (
+                    {tags.length > 0 ? (
                       <div className="mt-3 flex flex-wrap gap-1.5">
-                        {agent.tools.filter((t) => t.enabled).slice(0, 4).map((tool) => (
+                        {tags.slice(0, 3).map((tag) => (
                           <span
-                            key={tool.id}
-                            className="rounded-full px-2 py-0.5 text-[11px] font-medium bg-(--surface-2) text-(--text-muted)"
-                          >
-                            {tool.toolName}
-                          </span>
-                        ))}
-                        {agent.tools.filter((t) => t.enabled).length > 4 ? (
-                          <span className="rounded-full px-2 py-0.5 text-[11px] text-(--text-muted)">
-                            +{agent.tools.filter((t) => t.enabled).length - 4}
-                          </span>
-                        ) : null}
-                      </div>
-                    ) : agent.preferences.length > 0 ? (
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {agent.preferences.map((pref) => (
-                          <span
-                            key={pref}
+                            key={tag}
                             className="rounded-full px-2 py-0.5 text-[11px] font-medium"
                             style={{
                               backgroundColor: 'color-mix(in srgb, ' + agent.color + ' 12%, transparent)',
                               color: agent.color,
                             }}
                           >
-                            {pref}
+                            {tag}
                           </span>
                         ))}
+                        {tags.length > 3 ? (
+                          <span className="rounded-full px-2 py-0.5 text-[11px] text-(--text-muted)">
+                            +{tags.length - 3}
+                          </span>
+                        ) : null}
                       </div>
                     ) : null}
 
-                    <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-(--text-muted)">
-                      <span className="flex items-center gap-2">
-                        <Clock size={12} />
-                        Last run: {timeAgo(agent.lastRunAt)}
-                      </span>
+                    <div className="mt-3 space-y-1.5 text-[11px] text-(--text-muted)">
+                      {agent.output.length > 0 ? (
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="font-medium">Saves to</span>
+                          {agent.output.map((type) => {
+                            const meta = getDestination(type)
+                            const MetaIcon = meta.icon
+                            return (
+                              <span
+                                key={type}
+                                className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-medium"
+                                style={{
+                                  backgroundColor: `color-mix(in srgb, ${meta.color} 14%, transparent)`,
+                                  color: meta.color,
+                                }}
+                              >
+                                <MetaIcon size={11} />
+                                {meta.label}
+                              </span>
+                            )
+                          })}
+                        </div>
+                      ) : null}
+
                     </div>
 
-                    {agent.output.length > 0 ? (
-                      <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                        <span className="text-[11px] text-(--text-muted)">Saves to</span>
-                        {agent.output.map((type) => {
-                          const meta = getDestination(type)
-                          const MetaIcon = meta.icon
-                          return (
-                            <span
-                              key={type}
-                              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium"
-                              style={{
-                                backgroundColor: `color-mix(in srgb, ${meta.color} 14%, transparent)`,
-                                color: meta.color,
-                              }}
-                            >
-                              <MetaIcon size={11} />
-                              {meta.label}
-                            </span>
-                          )
-                        })}
-                      </div>
-                    ) : null}
-
-                    <div className="mt-3 flex items-center justify-end">
+                    <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+                      <span className="flex items-center gap-1.5 text-[11px] text-(--text-muted)">
+                        <Clock size={12} />
+                        {agent.lastRunAt ? `Last run ${timeAgo(agent.lastRunAt)}` : 'Never run'}
+                        {agent.runCount > 0 ? ` · ${agent.runCount} runs` : ''}
+                      </span>
                       <Button
                         size="sm"
                         disabled={isAnotherRunning}
@@ -369,14 +356,16 @@ export function AgentsPage() {
             </div>
           )}
 
-          <AgentEditor
-            key={editing?.id ?? templateForEditor?.id ?? 'new'}
-            open={editing !== null || templateForEditor !== null || creating}
-            initial={editing}
-            template={templateForEditor}
-            onClose={closeEditor}
-            onSave={closeEditor}
-          />
+          {editing !== null || templateForEditor !== null || creating ? (
+            <AgentEditor
+              key={editing?.id ?? templateForEditor?.id ?? 'new'}
+              open
+              initial={editing}
+              template={templateForEditor}
+              onClose={closeEditor}
+              onSave={closeEditor}
+            />
+          ) : null}
 
           <RunConfirmModal
             open={pendingRun !== null}
