@@ -6,7 +6,6 @@ summarize it, and deliver the result to your inbox, notes, or calendar.
 
 > **Status: private beta.** The engineering hardening pass (P0–P2) is complete; the
 > remaining product work is billing, CI/E2E, mobile/PWA, and deeper integrations.
-> See `report.html` for the audit and the current score.
 
 ## What is in it
 
@@ -51,7 +50,6 @@ packages/
 Test/        Node static/regression tests
 DATAMODEL.md Data contract, API surface, deployment notes
 docs/        Deployment runbook
-report.html  Human-facing audit (not application source)
 ```
 
 ## Prerequisites
@@ -193,9 +191,8 @@ The full test strategy, test database setup, and CI required checks are in
 ## Docs
 
 - `DATAMODEL.md` — entities, Prisma schema, REST contract, sync/deployment notes.
-- `SUGGESTION.md` — agent-platform design and roadmap.
 - `docs/DEPLOYMENT.md` — production runbook.
-- `report.html` — human-facing audit, findings, and post-hardening score.
+- `docs/TESTING.md` — test layers and local/CI commands.
 
 ## License
 

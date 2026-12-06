@@ -59,7 +59,8 @@ export function AgentInbox() {
     }
   }
 
-  const isLoading = loadStatus === 'idle' || loadStatus === 'loading'
+  const isLoading = (loadStatus === 'idle' || loadStatus === 'loading') && messages.length === 0
+  const isLoadingMore = loadStatus === 'loading' && messages.length > 0
 
   return (
     <Card className="flex flex-col">
@@ -141,8 +142,15 @@ export function AgentInbox() {
 
         {hasMore ? (
           <div className="flex justify-center border-t border-(--border) p-3">
-            <Button variant="ghost" size="sm" onClick={() => void loadMore()}>
-              Load more
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => void loadMore()}
+              disabled={isLoadingMore}
+              aria-label="Load 10 more messages"
+            >
+              {isLoadingMore ? 'Loading…' : 'More'}
+              <ChevronDown size={14} className={isLoadingMore ? 'animate-pulse' : ''} />
             </Button>
           </div>
         ) : null}

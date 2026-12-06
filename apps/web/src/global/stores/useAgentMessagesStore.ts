@@ -33,7 +33,7 @@ type AgentMessagesStore = {
   deleteMessage: (id: string) => Promise<void>
 }
 
-const PAGE_SIZE = 20
+const PAGE_SIZE = 10
 
 const toMessage = (dto: AgentMessageDto): AgentMessage => ({
   id: dto.id,

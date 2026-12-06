@@ -62,7 +62,9 @@ export function buildSystemPrompt(agent: AgentPromptInput): string {
   if (instructions && instructions !== doc) parts.push(`\nInstructions:\n${instructions}`)
 
   if (agent.sources.length > 0) parts.push(`\nData sources: ${agent.sources.join(', ')}`)
-  if (agent.preferences.length > 0) parts.push(`\nPreferences: ${agent.preferences.join(', ')}`)
+  if (agent.preferences.length > 0) {
+    parts.push(`\nGuidance tags (follow these when replying): ${agent.preferences.join('; ')}.`)
+  }
   const destinations = agent.output.join(', ')
   parts.push(`\nYour output is delivered to: ${destinations}.`)
   if (agent.output.includes('calendar')) {

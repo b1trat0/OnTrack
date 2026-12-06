@@ -183,12 +183,13 @@ from the agent's Markdown `description` (the `prompt` column is no longer used).
 the user approves it. When `draftOnly=false`, configured destinations are written directly and
 the approval dialog only carries machine-line items the destination did not already materialise.
 Tool permissions are persisted through the agent create/update payload (`tools: string[]`) and
-validated against the 14-name registry; the editor no longer sends a list the API silently drops.
+validated against the registry. Only `email_read` (Gmail) and `news_read` are executed by the
+runner; tools without a runtime path were removed from the registry and the editor instead of
+being stored as permissions that did nothing.
 
-**Default agents (v2.1):** 3 pre-built agents are seeded per user — adherent **Email Summarizer**
-(`email_read`/`classify`/`calendar_write`/`note_write`/`task_move`), **Job Finder**
-(`job_search`/`web_fetch`/`note_write`, 10–25 verified listings), and **Daily News Provider**
-(`news_read`/`web_fetch`/`summarize`, sources `['hn']`). Each ships with an editable Markdown
+**Default agents (v2.1):** 3 pre-built agents are seeded per user — **Email Summarizer**
+(`email_read`), **Job Finder** (no tools; LLM-only prompt for 10–25 listings), and
+**Daily News Provider** (`news_read`, sources `['hn']`). Each ships with an editable Markdown
 system prompt in `description` (sections to customize). Seeded on signup (`auth.service.signup`)
 and lazily backfilled in `agentsService.listAgents` the first time a user is in a zero-agent state
 (idempotent by exact name — deleting one does not bring it back; deleting all does, on the next
@@ -206,9 +207,9 @@ of the same agent would not.
 
 | Entity        | Source fields (JSON, camelCase)                                                                                              | Notes |
 | ------------- | --------------------------------------------------------------------------------------------------------------------------- | ----- |
-| `Agent`       | `id, name, role, icon, color, description, preferences[], templateId?, sources[], output[], prompt?, draftOnly, modelKeyId?, maxTokens, lastRunAt?, runCount, createdAt, updatedAt, tools?[]` | **there is no `enabled` flag and no scheduling fields** — with no cron trigger and no `scheduled()` handler an agent could never run itself, so the toggle could only ever have meant "you cannot press Run" (dropped in `20261001120000_drop_agent_enabled`), and `triggerType`/`schedule`/`timezone`/`nextRunAt` only described a scheduler that was never built (dropped in `20261001130000_drop_dead_scheduler_fields`); **`output` is a SET of destinations** (`message\|note\|calendar`, non-empty), so one run writes to every selected surface — see "Output destinations" below; **`description` is a Markdown doc and is what the runner sends to the LLM as system instructions** (replaces `prompt`, retained for legacy only); creating from a template copies `defaultRole` and seeds `defaultPrompt` into the editable `description` + `AgentTool` rows |
+| `Agent`       | `id, name, role, icon, color, description, preferences[], templateId?, sources[], output[], prompt?, draftOnly, modelKeyId?, maxTokens, lastRunAt?, runCount, createdAt, updatedAt, tools?[]` | **there is no `enabled` flag and no scheduling fields** — with no cron trigger and no `scheduled()` handler an agent could never run itself, so the toggle could only ever have meant "you cannot press Run" (dropped in `20261001120000_drop_agent_enabled`), and `triggerType`/`schedule`/`timezone`/`nextRunAt` only described a scheduler that was never built (dropped in `20261001130000_drop_dead_scheduler_fields`); **`output` is a SET of destinations** (`message\|note\|calendar`, non-empty), so one run writes to every selected surface — see "Output destinations" below; **`description` is a Markdown doc and is what the runner sends to the LLM as system instructions** (replaces `prompt`, retained for legacy only); **`preferences` are optional guidance tags** (e.g. “Simple terms”, “To the point”) injected into the system prompt as reply guidance; creating from a template copies `defaultRole` and seeds `defaultPrompt` into the editable `description` + `AgentTool` rows |
 | `AgentTemplate` | `id, slug, name, description, category, icon, requiresOAuth?, defaultRole, defaultPrompt, defaultSources[], defaultTools[], defaultOutput, configSchema?, sortOrder` | 3 seeded: `email-summarizer`, `job-tracker`, `news-provider` (upserted on first `/api/templates` hit) |
-| `AgentTool`    | `id, agentId, toolName, enabled, config?`                                                                                   | per-agent tool row; `toolName` ∈ registry (14 tools) |
+| `AgentTool`    | `id, agentId, toolName, enabled, config?`                                                                                   | per-agent tool row; `toolName` ∈ registry (`email_read`, `news_read`) |
 | `ModelKey`     | `id, provider, label, defaultModel, baseUrl?, createdAt`                                                                    | **`apiKeyEnc` never leaves the server** (AES-256-GCM, `MODEL_KEY_ENCRYPTION_KEY`); POST live-validates against **that key's own provider** (free endpoint) and stores the resolved `baseUrl` |
 | `AgentMessage` | `id, agentId, title, body (markdown), read, createdAt`                                                                      | inbox; delivery target of every run whose `output` includes `message` |
 | `AgentRun`     | via `GET /api/agents/:id/runs` → `AgentRunDto { runId, status, message?, sideEffects?, tokensUsed, durationMs, error?, startedAt }` | audit log; `message` is the flat `outputSnap` string here, **not** the output record — snapshots/`toolCalls` stored on the row but not returned by the list |
@@ -677,7 +678,7 @@ creation falls back to `['message']` rather than storing a set that discards eve
 | Method | Path                              | Body / Query                   | Returns                                   |
 | ------ | --------------------------------- | ------------------------------ | ----------------------------------------- |
 | GET    | `/api/templates`                  | —                              | `{ data: AgentTemplate[] }` (seeds upsert on first hit) |
-| GET    | `/api/tools/available`            | —                              | `{ data: ToolDefinition[] }` (14 tools, grouped by category) |
+| GET    | `/api/tools/available`            | -                              | `{ data: ToolDefinition[] }` (2 runnable tools, grouped by category) |
 | GET    | `/api/tools/agents/:id/tools`     | —                              | `{ data: AgentTool[] }`                   |
 | PATCH  | `/api/tools/agents/:id/tools/:toolName` | `{ enabled?, config? }`   | `{ data: AgentTool }` (upsert)            |
 | GET    | `/api/agents/messages`            | `?offset&limit&unread=`        | `{ data: { messages, hasMore, unreadCount } }` |

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Check, ChevronDown } from 'lucide-react'
+import { Check, ChevronDown, X } from 'lucide-react'
 import type { Agent, AgentTemplate } from '../../global/stores/useAgentsStore'
 import { useAgentsStore } from '../../global/stores/useAgentsStore'
 import type { OutputType } from '../../global/repositories/agents.repository'
@@ -13,13 +13,7 @@ import { Modal } from '../../global/ui/Modal'
 import { Button } from '../../global/ui/Button'
 import { Field, Input } from '../../global/ui/Field'
 import { MarkdownEditor } from '../../global/ui/MarkdownEditor'
-import {
-  AVAILABLE_TOOLS,
-  CATEGORY_LABELS,
-  CATEGORY_ORDER,
-  getGmailButtonLabel,
-  isGmailOAuthTool,
-} from './available-tools'
+import { AVAILABLE_TOOLS, getGmailButtonLabel, isGmailOAuthTool } from './available-tools'
 
 type AgentEditorProps = {
   open: boolean
@@ -29,18 +23,14 @@ type AgentEditorProps = {
   onSave: () => void
 }
 
-const PREFERENCE_SUGGESTIONS = [
-  'Celebrates wins',
-  'Gently nags',
-  'Suggests breaks',
-  'Repeats reminders',
-  'Keeps it short',
-  'Praises effort',
-  'Checks in at noon',
-  'Tracks mood',
-]
+const STYLE_TAG_SUGGESTIONS = ['Simple terms', 'To the point', 'Bullet points', 'Warm tone']
+
+const MAX_STYLE_TAGS = 12
+const MAX_STYLE_TAG_LENGTH = 60
 
 const ROLES = ['Coach', 'Reminder', 'Tracker', 'Listener', 'Nagger', 'Summarizer', 'Curator', 'Planner']
+
+const AVAILABLE_TOOL_IDS = new Set(AVAILABLE_TOOLS.map((tool) => tool.id))
 
 /** Server template icons are display names; map them to the editor's keys. */
 const TEMPLATE_ICON_KEYS: Record<string, AgentIconKey> = {
@@ -72,12 +62,17 @@ export function AgentEditor({ open, initial, template, onClose, onSave }: AgentE
   const [description, setDescription] = useState(
     initial?.description ?? template?.defaultPrompt ?? template?.description ?? ''
   )
-  const [preferences, setPreferences] = useState<string[]>(initial?.preferences ?? [])
+  const [styleTags, setStyleTags] = useState<string[]>(initial?.preferences ?? [])
+  const [tagDraft, setTagDraft] = useState('')
 
-  const [enabledTools, setEnabledTools] = useState<string[]>(
-    initial?.tools?.filter((tool) => tool.enabled).map((tool) => tool.toolName) ??
+  // Drop tool names that were removed from the registry; legacy AgentTool rows
+  // would otherwise be sent back on save and rejected as unknown tools.
+  const [enabledTools, setEnabledTools] = useState<string[]>(() =>
+    (
+      initial?.tools?.filter((tool) => tool.enabled).map((tool) => tool.toolName) ??
       template?.defaultTools ??
       []
+    ).filter((toolId) => AVAILABLE_TOOL_IDS.has(toolId))
   )
   const [modelKeyId, setModelKeyId] = useState<string>(initial?.modelKeyId ?? '')
   const [maxTokens, setMaxTokens] = useState(initial?.maxTokens ?? 2000)
@@ -88,6 +83,7 @@ export function AgentEditor({ open, initial, template, onClose, onSave }: AgentE
 
   const [showModelKeyModal, setShowModelKeyModal] = useState(false)
   const [advancedOpen, setAdvancedOpen] = useState(false)
+  const [instructionsOpen, setInstructionsOpen] = useState(true)
 
   const isGmailConnected = useIntegrationsStore((s) => s.isGmailConnected)
   const gmailEmail = useIntegrationsStore((s) => s.gmailEmail)
@@ -138,10 +134,26 @@ export function AgentEditor({ open, initial, template, onClose, onSave }: AgentE
     useToastStore.getState().push({ title: 'Gmail disconnected', level: 'info' })
   }
 
-  const togglePreference = (pref: string) => {
-    setPreferences((current) =>
-      current.includes(pref) ? current.filter((p) => p !== pref) : [...current, pref]
-    )
+  const hasTag = (tag: string) => styleTags.some((value) => value.toLowerCase() === tag.toLowerCase())
+
+  const toggleTag = (tag: string) => {
+    setStyleTags((current) => {
+      const exists = current.some((value) => value.toLowerCase() === tag.toLowerCase())
+      if (exists) return current.filter((value) => value.toLowerCase() !== tag.toLowerCase())
+      if (current.length >= MAX_STYLE_TAGS) return current
+      return [...current, tag]
+    })
+  }
+
+  const addTag = () => {
+    const tag = tagDraft.trim().slice(0, MAX_STYLE_TAG_LENGTH)
+    if (!tag || hasTag(tag) || styleTags.length >= MAX_STYLE_TAGS) return
+    setStyleTags((current) => [...current, tag])
+    setTagDraft('')
+  }
+
+  const removeTag = (tag: string) => {
+    setStyleTags((current) => current.filter((value) => value !== tag))
   }
 
   const toggleTool = (toolId: string) => {
@@ -160,7 +172,7 @@ export function AgentEditor({ open, initial, template, onClose, onSave }: AgentE
         icon,
         color,
         description: description.trim(),
-        preferences,
+        preferences: styleTags,
         tools: enabledTools,
         modelKeyId: modelKeyId || null,
         maxTokens,
@@ -175,7 +187,7 @@ export function AgentEditor({ open, initial, template, onClose, onSave }: AgentE
         icon,
         color,
         description: description.trim(),
-        preferences,
+        preferences: styleTags,
         sources: template?.defaultSources ?? [],
         output,
         draftOnly,
@@ -190,166 +202,230 @@ export function AgentEditor({ open, initial, template, onClose, onSave }: AgentE
   }
 
   const selectedKey = keys.find((k) => k.id === modelKeyId)
+  const PreviewIcon = AGENT_ICONS[icon]
 
   return (
     <Modal open={open} onClose={onClose} title={initial ? `Edit ${initial.name}` : 'New agent'} width="max-w-2xl">
       <div className="flex flex-col gap-5">
-        <div className="space-y-3">
-          <Field label="What should we call them?">
-            <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Focus Coach" autoFocus />
-          </Field>
-
-          <Field label="Role" hint="What they're best at">
-            <select
-              value={role}
-              onChange={(e) => setRole(e.target.value)}
-              className="w-full rounded-xl border border-(--border) bg-(--surface) px-3 py-2.5 text-sm outline-none transition focus:border-(--accent)"
+        <div className="rounded-2xl border border-(--border) bg-(--surface-2)/40 p-4">
+          <div className="flex items-start gap-3">
+            <span
+              className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl"
+              style={{
+                backgroundColor: `color-mix(in srgb, ${color} 18%, transparent)`,
+                color,
+              }}
+              aria-hidden="true"
             >
-              {ROLES.map((r) => (
-                <option key={r} value={r}>{r}</option>
-              ))}
-            </select>
-          </Field>
-        </div>
+              <PreviewIcon size={22} />
+            </span>
+            <div className="grid min-w-0 flex-1 gap-3 sm:grid-cols-[minmax(0,1fr)_160px]">
+              <Field label="Name">
+                <Input
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Focus Coach"
+                  autoFocus
+                />
+              </Field>
+              <Field label="Role">
+                <select
+                  value={role}
+                  onChange={(e) => setRole(e.target.value)}
+                  className="w-full rounded-xl border border-(--border) bg-(--surface) px-3 py-2.5 text-sm outline-none transition focus:border-(--accent)"
+                >
+                  {ROLES.map((r) => (
+                    <option key={r} value={r}>{r}</option>
+                  ))}
+                </select>
+              </Field>
+            </div>
+          </div>
 
-        <Field label="System prompt" hint="Markdown supported — use ## for subtitles, bullets, and bold. This document is sent to the model as instructions.">
-          <MarkdownEditor
-            value={description}
-            onChange={setDescription}
-            placeholder={'Keeps sessions short, celebrates every finished block.\n\n## Rules\n- Always summarize with bullets\n- Cheer at the end of every block\n\n## Tone\nEncouraging but direct.'}
-          />
-        </Field>
-
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Field label="Icon" hint="Face for your helper">
-            <div className="flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-col gap-2 border-t border-(--border) pt-3">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-[11px] font-medium text-(--text-muted)">Icon</span>
               {(Object.keys(AGENT_ICONS) as AgentIconKey[]).map((key) => {
-                const Icon = AGENT_ICONS[key]
+                const OptionIcon = AGENT_ICONS[key]
                 const selected = icon === key
                 return (
                   <button
                     key={key}
+                    type="button"
+                    aria-label={`Use ${key} icon`}
+                    aria-pressed={selected}
                     onClick={() => setIcon(key)}
-                    className={`grid h-10 w-10 place-items-center rounded-xl border transition ${
+                    className={`grid h-8 w-8 place-items-center rounded-lg border transition ${
                       selected
                         ? 'border-(--accent) bg-(--accent-soft) text-(--accent)'
-                        : 'border-(--border) text-(--text-muted) hover:bg-(--surface-2)'
+                        : 'border-(--border) text-(--text-muted) hover:bg-(--surface)'
                     }`}
                   >
-                    <Icon size={18} />
+                    <OptionIcon size={15} />
                   </button>
                 )
               })}
             </div>
-          </Field>
-
-          <Field label="Color" hint="Spot them at a glance">
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-[11px] font-medium text-(--text-muted)">Color</span>
               {AGENT_COLORS.map((c) => (
                 <button
                   key={c}
+                  type="button"
+                  aria-label={`Use ${c} color`}
+                  aria-pressed={color === c}
                   onClick={() => setColor(c)}
-                  className={`grid h-8 w-8 place-items-center rounded-full transition ${
+                  className={`grid h-6 w-6 place-items-center rounded-full transition ${
                     color === c ? 'ring-2 ring-(--accent) ring-offset-2 ring-offset-(--surface)' : ''
                   }`}
                   style={{ backgroundColor: c }}
                 >
-                  {color === c ? <Check size={14} className="text-white" /> : null}
+                  {color === c ? <Check size={12} className="text-white" /> : null}
                 </button>
               ))}
             </div>
-          </Field>
+          </div>
         </div>
 
-        <Field label="Preferences" hint="Tap to toggle. These shape how they behave.">
+        <div>
+          <span className="mb-1.5 block text-xs font-medium text-(--text-muted)">Response tags</span>
           <div className="flex flex-wrap gap-1.5">
-            {PREFERENCE_SUGGESTIONS.map((pref) => {
-              const active = preferences.includes(pref)
+            {STYLE_TAG_SUGGESTIONS.map((tag) => {
+              const active = hasTag(tag)
               return (
                 <button
-                  key={pref}
-                  onClick={() => togglePreference(pref)}
+                  key={tag}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => toggleTag(tag)}
                   className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                     active
                       ? 'bg-(--accent) text-(--on-accent)'
                       : 'bg-(--surface-2) text-(--text-muted) hover:bg-(--border)'
                   }`}
                 >
-                  {pref}
+                  {tag}
                 </button>
               )
             })}
+            {styleTags
+              .filter((tag) => !STYLE_TAG_SUGGESTIONS.some((preset) => preset.toLowerCase() === tag.toLowerCase()))
+              .map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  onClick={() => removeTag(tag)}
+                  title={`Remove ${tag}`}
+                  className="inline-flex items-center gap-1 rounded-full bg-(--accent) px-3 py-1 text-xs font-medium text-(--on-accent)"
+                >
+                  {tag}
+                  <X size={11} />
+                </button>
+              ))}
           </div>
-        </Field>
+          <div className="mt-2 flex gap-2">
+            <Input
+              value={tagDraft}
+              onChange={(e) => setTagDraft(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault()
+                  addTag()
+                }
+              }}
+              maxLength={MAX_STYLE_TAG_LENGTH}
+              placeholder="Add your own (e.g. no emojis)"
+            />
+            <Button type="button" variant="soft" size="sm" onClick={addTag} disabled={!tagDraft.trim()}>
+              Add
+            </Button>
+          </div>
+          <span className="mt-1 block text-xs text-(--text-muted)">
+            Optional. Added to the agent&apos;s instructions.
+          </span>
+        </div>
+
+        <div className="rounded-xl border border-(--border) bg-(--surface-2)/40">
+          <button
+            type="button"
+            onClick={() => setInstructionsOpen((open) => !open)}
+            className="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left"
+          >
+            <span>
+              <span className="block text-sm font-medium">Instructions</span>
+              <span className="block text-[11px] text-(--text-muted)">
+                The agent&apos;s written playbook. Sent with every run.
+              </span>
+            </span>
+            <ChevronDown
+              size={16}
+              className={`shrink-0 transition-transform ${instructionsOpen ? 'rotate-180' : ''}`}
+            />
+          </button>
+          {instructionsOpen ? (
+            <div className="border-t border-(--border) p-3">
+              <MarkdownEditor
+                value={description}
+                onChange={setDescription}
+                placeholder={'Keeps sessions short, celebrates every finished block.\n\n## Rules\n- Always summarize with bullets\n- Cheer at the end of every block\n\n## Tone\nEncouraging but direct.'}
+              />
+            </div>
+          ) : null}
+        </div>
 
         <div className="border-t border-(--border) pt-4">
           <h3 className="mb-3 text-sm font-semibold">What can they access?</h3>
-          <div className="flex flex-col gap-3">
-            {CATEGORY_ORDER.map((cat) => {
-              const tools = AVAILABLE_TOOLS.filter((t) => t.category === cat)
-              if (tools.length === 0) return null
+          <div className="grid gap-2 sm:grid-cols-2">
+            {AVAILABLE_TOOLS.map((tool) => {
+              const enabled = enabledTools.includes(tool.id)
               return (
-                <div key={cat}>
-                  <p className="mb-2 text-xs font-medium text-(--text-muted)">{CATEGORY_LABELS[cat]}</p>
-                  <div className="grid gap-2 sm:grid-cols-2">
-                    {tools.map((tool) => {
-                      const enabled = enabledTools.includes(tool.id)
-                      return (
-                        <div
-                          key={tool.id}
-                          className={`flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5 transition ${
-                            enabled
-                              ? 'border-(--accent) bg-(--accent-soft)/50'
-                              : 'border-(--border) bg-(--surface)'
-                          }`}
-                        >
-                          <div className="min-w-0">
-                            <p className="text-sm font-medium">{tool.name}</p>
-                            <p className="text-[11px] text-(--text-muted)">{tool.description}</p>
-                          </div>
-                          {tool.requiresOAuth ? (
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              disabled={
-                                isGmailLoading || isGmailConnecting || !isGmailOAuthTool(tool)
-                              }
-                              onClick={() => {
-                                if (!isGmailOAuthTool(tool)) return
-                                if (isGmailConnected) {
-                                  if (enabled) toggleTool(tool.id)
-                                  void handleDisconnectGmail()
-                                } else {
-                                  if (!enabled) toggleTool(tool.id)
-                                  void connectGmail()
-                                }
-                              }}
-                            >
-                              {getGmailButtonLabel(
-                                tool,
-                                isGmailConnected,
-                                gmailEmail,
-                                isGmailConnecting
-                              )}
-                            </Button>
-                          ) : (
-                            <button
-                              onClick={() => toggleTool(tool.id)}
-                              className={`relative h-5 w-9 shrink-0 rounded-full transition ${
-                                enabled ? 'bg-(--success)' : 'bg-(--border-strong)'
-                              }`}
-                            >
-                              <span
-                                className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-all ${
-                                  enabled ? 'left-[18px]' : 'left-0.5'
-                                }`}
-                              />
-                            </button>
-                          )}
-                        </div>
-                      )
-                    })}
+                <div
+                  key={tool.id}
+                  className={`flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5 transition ${
+                    enabled
+                      ? 'border-(--accent) bg-(--accent-soft)/50'
+                      : 'border-(--border) bg-(--surface)'
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium">{tool.name}</p>
+                    <p className="text-[11px] text-(--text-muted)">{tool.description}</p>
                   </div>
+                  {tool.requiresOAuth ? (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      disabled={isGmailLoading || isGmailConnecting || !isGmailOAuthTool(tool)}
+                      onClick={() => {
+                        if (!isGmailOAuthTool(tool)) return
+                        if (isGmailConnected) {
+                          if (enabled) toggleTool(tool.id)
+                          void handleDisconnectGmail()
+                        } else {
+                          if (!enabled) toggleTool(tool.id)
+                          void connectGmail()
+                        }
+                      }}
+                    >
+                      {getGmailButtonLabel(tool, isGmailConnected, gmailEmail, isGmailConnecting)}
+                    </Button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => toggleTool(tool.id)}
+                      aria-pressed={enabled}
+                      aria-label={`${enabled ? 'Disable' : 'Enable'} ${tool.name}`}
+                      className={`relative h-5 w-9 shrink-0 rounded-full transition ${
+                        enabled ? 'bg-(--success)' : 'bg-(--border-strong)'
+                      }`}
+                    >
+                      <span
+                        className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-all ${
+                          enabled ? 'left-[18px]' : 'left-0.5'
+                        }`}
+                      />
+                    </button>
+                  )}
                 </div>
               )
             })}
