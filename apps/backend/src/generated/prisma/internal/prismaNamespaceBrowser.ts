@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  Session: 'Session',
   Subscription: 'Subscription',
   BillingEvent: 'BillingEvent',
   EmailVerificationToken: 'EmailVerificationToken',
@@ -93,13 +94,22 @@ export const UserScalarFieldEnum = {
   passwordHash: 'passwordHash',
   emailVerified: 'emailVerified',
   avatarUrl: 'avatarUrl',
-  refreshTokenDigest: 'refreshTokenDigest',
-  refreshTokenExpiresAt: 'refreshTokenExpiresAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const SessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tokenDigest: 'tokenDigest',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
 
 
 export const SubscriptionScalarFieldEnum = {

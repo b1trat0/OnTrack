@@ -1,5 +1,5 @@
 import { api, ensureFreshSession } from '../lib/api'
-import { setAccessToken, setRefreshToken } from '../lib/session'
+import { getRefreshToken, setAccessToken, setRefreshToken } from '../lib/session'
 
 export type AppUser = {
   id: string
@@ -43,9 +43,10 @@ export async function signIn(email: string, password: string): Promise<AuthSessi
 }
 
 export async function signOut(): Promise<void> {
-  await api<void>('/api/auth/signout', { method: 'POST', body: JSON.stringify({}) }).catch(
-    () => undefined
-  )
+  await api<void>('/api/auth/signout', {
+    method: 'POST',
+    body: JSON.stringify({ refreshToken: getRefreshToken() ?? undefined }),
+  }).catch(() => undefined)
 }
 
 export async function verifyEmail(token: string): Promise<void> {
