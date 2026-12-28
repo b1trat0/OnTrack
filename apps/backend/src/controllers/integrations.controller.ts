@@ -60,7 +60,7 @@ export const handleGmailCallback = async (c: Context) => {
   const env = c.env
   try {
     requireGoogleConfig(env)
-    const db = prismaClient(env.DATABASE_URL)
+    const db = prismaClient(env)
 
     if (c.req.query('error')) {
       return c.redirect(agentsRedirect(env, 'denied'))
