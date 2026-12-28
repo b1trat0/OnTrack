@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { clearSession, SESSION_EXPIRED_EVENT_NAME } from '../lib/session'
+import { clearSession, getRefreshToken, SESSION_EXPIRED_EVENT_NAME } from '../lib/session'
 import { syncActiveUser } from '../lib/userData'
 import {
   deleteAccount as deleteAccountRequest,
@@ -27,7 +27,7 @@ export type UserStore = {
 
 export const useUserStore = create<UserStore>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       user: null,
       status: 'restoring',
       restoreSession: async () => {
@@ -37,7 +37,9 @@ export const useUserStore = create<UserStore>()(
           if (syncActiveUser(user.id)) resetUserStores()
           set({ user, status: 'signedIn' })
         } catch {
-          set({ user: null, status: 'signedOut' })
+          // A rejected token is already cleared; if one remains, we are just offline.
+          if (get().user && getRefreshToken()) set({ status: 'signedIn' })
+          else set({ user: null, status: 'signedOut' })
         }
       },
       signUp: async (input) => {

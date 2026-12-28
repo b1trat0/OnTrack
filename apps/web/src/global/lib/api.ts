@@ -17,7 +17,9 @@ export class ApiError extends Error {
   }
 }
 
-let refreshPromise: Promise<boolean> | null = null
+type RefreshResult = 'ok' | 'rejected' | 'unavailable'
+
+let refreshPromise: Promise<RefreshResult> | null = null
 
 /**
  * Packaged Electron builds load from `file://`, where the Vite dev proxy does
@@ -36,9 +38,10 @@ function resolveApiPath(path: string): string {
   return path
 }
 
-async function exchangeRefreshToken(): Promise<boolean> {
+async function exchangeRefreshToken(): Promise<RefreshResult> {
+  // Read inside the lock: another window may have rotated the token already.
   const refreshToken = getRefreshToken()
-  if (!refreshToken) return false
+  if (!refreshToken) return 'rejected'
   try {
     const response = await fetch(resolveApiPath('/api/auth/refresh'), {
       method: 'POST',
@@ -46,25 +49,36 @@ async function exchangeRefreshToken(): Promise<boolean> {
       body: JSON.stringify({ refreshToken }),
     })
     const body = await response.json().catch(() => null)
-    if (!response.ok || !body?.data?.accessToken) return false
+    if (response.status === 401) return 'rejected'
+    if (!response.ok || !body?.data?.accessToken) return 'unavailable'
     setAccessToken(body.data.accessToken)
     if (body.data.refreshToken) setRefreshToken(body.data.refreshToken)
-    return true
+    return 'ok'
   } catch {
-    return false
+    return 'unavailable'
   }
+}
+
+/** The refresh token rotates on use, so only one window may spend it at a time. */
+function refreshAcrossWindows(): Promise<RefreshResult> {
+  const locks = typeof navigator === 'undefined' ? undefined : navigator.locks
+  return locks ? locks.request('ontrack-refresh', exchangeRefreshToken) : exchangeRefreshToken()
 }
 
 /** Returns true when a usable access token is available, refreshing if needed. */
 export async function ensureFreshSession(force = false): Promise<boolean> {
   if (!force && getAccessToken()) return true
   if (!getRefreshToken()) return false
-  refreshPromise ??= exchangeRefreshToken().finally(() => {
+  refreshPromise ??= refreshAcrossWindows().finally(() => {
     refreshPromise = null
   })
-  const ok = await refreshPromise
-  if (!ok) clearSession()
-  return ok
+  const result = await refreshPromise
+  // Only the server saying no ends the session. Offline or a 500 keeps it.
+  if (result === 'unavailable') {
+    throw new ApiError('OFFLINE', 'Cannot reach the server. Check your connection.', 0)
+  }
+  if (result === 'rejected') clearSession()
+  return result === 'ok'
 }
 
 export async function api<T>(
