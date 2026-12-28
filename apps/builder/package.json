@@ -32,7 +32,7 @@
       ],
       "signAndEditExecutable": false
     },
-    "electronVersion": "31.3.1"
+    "electronVersion": "34.2.0"
   },
   "devDependencies": {
     "electron-builder": "25.1.8",
