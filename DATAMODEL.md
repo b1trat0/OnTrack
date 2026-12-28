@@ -436,7 +436,7 @@ model AgentTool {
 model AgentRun {
   id         String   @id @default(cuid())
   userId     String
-  agentId    String
+  agentId    String?  // null once the agent is deleted; the run still counts towards usage
   status     String   @default("running") // running | success | failed | skipped
   lockKey    String?  @unique // agentId while running; null when finished
   inputSnap  String?
@@ -588,7 +588,7 @@ Validation: `date` `YYYY-MM-DD`, `month` `YYYY-MM`, `mood` ∈ `great|good|okay|
 | POST   | `/api/agents`           | `{ name, role, icon, color, description, preferences?, templateId?, prompt?, sources?, output?, draftOnly?, modelKeyId?, maxTokens?, tools? }` | `201 { data: Agent }` (template defaults + `AgentTool` rows applied when `templateId` set; `tools` is the enabled registry-name set and wins over template defaults) |
 | GET    | `/api/agents/:id`       | —                            | `{ data: Agent }`                         |
 | PATCH  | `/api/agents/:id`       | any subset of the above      | `{ data: Agent }` (at least one field)    |
-| DELETE | `/api/agents/:id`       | —                            | `204` (cascades runs/messages/tools)      |
+| DELETE | `/api/agents/:id`       | —                            | `204` (cascades messages/tools; runs are kept for usage) |
 | POST   | `/api/agents/:id/run`   | —                            | `{ data: RunResult }`; `404`, `409 CONFLICT` (in-flight), `429 RATE_LIMIT` |
 | GET    | `/api/agents/:id/runs`  | `?limit&offset`              | `{ data: { runs: RunListItem[], hasMore } }` |
 

@@ -245,8 +245,9 @@ model AgentRun {
   id         String    @id @default(cuid())
   userId     String
   user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  agentId    String
-  agent      Agent     @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  /// Null once the agent is deleted; the run still counts towards usage.
+  agentId    String?
+  agent      Agent?    @relation(fields: [agentId], references: [id], onDelete: SetNull)
   status     String    @default("running")
   /// Set to the agent id while a run is in flight; null once finished. Unique,
   /// so two Workers cannot run the same agent at the same time.
