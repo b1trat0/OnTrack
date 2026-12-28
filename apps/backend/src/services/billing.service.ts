@@ -233,13 +233,26 @@ export async function handleStripeWebhook(
     throw new AppError('INVALID_SIGNATURE', 'Invalid Stripe signature.', 400)
   }
 
+  if (await db.billingEvent.findUnique({ where: { id: event.id } })) return
+
+  // Record only after success, so Stripe's retry works if this fails. The writes
+  // are upserts, so processing the same event twice is harmless.
+  await applyStripeEvent(db, stripe, event, env)
+
   try {
     await db.billingEvent.create({ data: { id: event.id, type: event.type } })
   } catch (error) {
     if ((error as { code?: string }).code === 'P2002') return
     throw error
   }
+}
 
+async function applyStripeEvent(
+  db: PrismaClient,
+  stripe: Stripe,
+  event: Stripe.Event,
+  env: Env
+): Promise<void> {
   if (event.type === 'checkout.session.completed') {
     const session = event.data.object as Stripe.Checkout.Session
     if (typeof session.subscription === 'string') {
