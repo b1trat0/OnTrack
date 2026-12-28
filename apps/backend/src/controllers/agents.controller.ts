@@ -172,14 +172,19 @@ export const handleGetRun = (c: Context) =>
     return ok(c, run)
   })
 
-const listTemplatesSchema = z.object({})
+/** Seed once per Worker instance (so a deploy still updates the text), not per request. */
+let templatesSeeded = false
 
 export const handleListTemplates = (c: Context) =>
   handle(c, async () => {
     const { seedTemplates, listTemplates } = await import('../services/seed.service')
     const db = prismaClient(c.env)
-    await seedTemplates(db)
-    const templates = await listTemplates(db)
+    let templates = templatesSeeded ? await listTemplates(db) : []
+    if (templates.length === 0) {
+      await seedTemplates(db)
+      templatesSeeded = true
+      templates = await listTemplates(db)
+    }
     return ok(c, templates)
   })
 
