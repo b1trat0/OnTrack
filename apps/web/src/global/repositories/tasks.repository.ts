@@ -1,40 +1,20 @@
 import { api } from '../lib/api'
-import type { TaskPriority, TaskStatus } from '../stores/useNotesStore'
+import type { CreateTaskInput, Task, TaskStatus, UpdateTaskInput } from '@ontrack/contract'
 
-export type TaskDto = {
-  id: string
-  title: string
-  text: string
-  priority: TaskPriority
-  status: TaskStatus
-  position: number
-  dueDate: string | null
-  createdAt: string
-  doneAt: string | null
-}
+export type TaskDto = Task
 
 export async function listTasks(): Promise<TaskDto[]> {
   return api<TaskDto[]>('/api/tasks')
 }
 
-export async function createTask(input: {
-  id: string
-  title: string
-  text: string
-  priority: TaskPriority
-  dueDate: string | null
-  createdAt: number
-}): Promise<TaskDto> {
+export async function createTask(input: CreateTaskInput): Promise<TaskDto> {
   return api<TaskDto>('/api/tasks', {
     method: 'POST',
     body: JSON.stringify(input),
   })
 }
 
-export async function updateTask(
-  id: string,
-  patch: { title?: string; text?: string; priority?: TaskPriority; dueDate?: string | null }
-): Promise<TaskDto> {
+export async function updateTask(id: string, patch: UpdateTaskInput): Promise<TaskDto> {
   return api<TaskDto>(`/api/tasks/${encodeURIComponent(id)}`, {
     method: 'PATCH',
     body: JSON.stringify(patch),

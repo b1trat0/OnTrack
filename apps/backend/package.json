@@ -8,6 +8,7 @@
     "cf-typegen": "wrangler types --env-interface CloudflareBindings"
   },
   "dependencies": {
+    "@ontrack/contract": "*",
     "@ai-sdk/openai-compatible": "^3.0.47",
     "@prisma/adapter-pg": "^7.10.0",
     "@prisma/client": "^7.10.0",

@@ -1,3 +1,4 @@
+import type { TaskPriority, TaskStatus } from '@ontrack/contract'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { isAuthError, toErrorMessage } from '../lib/api'
@@ -13,8 +14,7 @@ import {
 import { useToastStore } from './useToastStore'
 import { todayKey } from '../lib/dates'
 
-export type TaskStatus = 'todo' | 'doing' | 'done'
-export type TaskPriority = 'low' | 'medium' | 'high' | 'daily'
+export type { TaskPriority, TaskStatus }
 export type LoadStatus = 'idle' | 'loading' | 'loaded' | 'error'
 
 export type NoteTask = {
