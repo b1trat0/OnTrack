@@ -5,6 +5,11 @@ const POSITION_OFFSET = 1_000_000
 
 type Db = PrismaClient | Prisma.TransactionClient
 
+/** One position change per user at a time; released when the transaction ends. */
+async function lockBoard(tx: Prisma.TransactionClient, userId: string): Promise<void> {
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${userId}))`
+}
+
 async function findOwnedTask(db: Db, userId: string, taskId: string) {
   const task = await db.task.findFirst({ where: { id: taskId, userId } })
   if (!task) throw new AppError('NOT_FOUND', 'Task not found.', 404)
@@ -44,23 +49,28 @@ export async function createTask(
     createdAt?: number | null
   }
 ) {
-  const last = await db.task.findFirst({
-    where: { userId, status: 'todo' },
-    orderBy: { position: 'desc' },
-  })
-  return db.task.create({
-    data: {
-      ...(input.id ? { id: input.id } : {}),
-      userId,
-      title: input.title,
-      text: input.text ?? '',
-      priority: input.priority ?? 'medium',
-      status: 'todo',
-      position: (last?.position ?? -1) + 1,
-      dueDate: input.dueDate,
-      ...(input.createdAt ? { createdAt: new Date(input.createdAt) } : {}),
-    },
-  })
+  const insert = async (tx: Prisma.TransactionClient) => {
+    await lockBoard(tx, userId)
+    const last = await tx.task.findFirst({
+      where: { userId, status: 'todo' },
+      orderBy: { position: 'desc' },
+    })
+    return tx.task.create({
+      data: {
+        ...(input.id ? { id: input.id } : {}),
+        userId,
+        title: input.title,
+        text: input.text ?? '',
+        priority: input.priority ?? 'medium',
+        status: 'todo',
+        position: (last?.position ?? -1) + 1,
+        dueDate: input.dueDate,
+        ...(input.createdAt ? { createdAt: new Date(input.createdAt) } : {}),
+      },
+    })
+  }
+  // Already inside a transaction (agent actions): the lock joins that one.
+  return '$transaction' in db ? db.$transaction(insert) : insert(db)
 }
 
 export async function updateTask(
@@ -89,6 +99,7 @@ export async function moveTask(
   const toIndex = input.toIndex === undefined ? -1 : Math.max(0, input.toIndex)
 
   await db.$transaction(async (tx) => {
+    await lockBoard(tx, userId)
     if (task.status !== to) {
       // Flip status and park the position high above the 1,000,000-offset bump zone in one
       // write, so (userId, status, position) can't collide with an existing target row that
@@ -144,6 +155,7 @@ export async function moveTask(
 export async function deleteTask(db: Db, userId: string, taskId: string): Promise<void> {
   const task = await findOwnedTask(db, userId, taskId)
   await db.$transaction(async (tx) => {
+    await lockBoard(tx, userId)
     await tx.task.delete({ where: { id: taskId } })
     const remaining = await tx.task.findMany({
       where: { userId, status: task.status },
