@@ -33,10 +33,12 @@ export async function signUp(input: {
 }
 
 export async function signIn(email: string, password: string): Promise<AuthSession> {
-  const session = await api<AuthSession>('/api/auth/signin', {
-    method: 'POST',
-    body: JSON.stringify({ email, password }),
-  })
+  // A 401 here means bad credentials, not an expired session: do not refresh.
+  const session = await api<AuthSession>(
+    '/api/auth/signin',
+    { method: 'POST', body: JSON.stringify({ email, password }) },
+    false
+  )
   setAccessToken(session.accessToken)
   setRefreshToken(session.refreshToken)
   return session
