@@ -51,6 +51,11 @@ export async function connectGmail(
     update: { tokenEnc, tokenExpiry, scope: GMAIL_SCOPES },
   })
 
+  // One Gmail account per user: drop older ones, or reads keep using the first.
+  await db.integrationAccount.deleteMany({
+    where: { userId, provider: GMAIL_PROVIDER, id: { not: row.id } },
+  })
+
   accessTokenCache.set(row.id, {
     accessToken: tokens.access_token,
     expiresAt: tokenExpiry.getTime(),
