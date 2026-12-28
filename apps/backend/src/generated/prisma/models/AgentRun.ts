@@ -42,7 +42,6 @@ export type AgentRunMinAggregateOutputType = {
   lockKey: string | null
   inputSnap: string | null
   outputSnap: string | null
-  toolCalls: string | null
   tokensUsed: number | null
   error: string | null
   startedAt: Date | null
@@ -57,7 +56,6 @@ export type AgentRunMaxAggregateOutputType = {
   lockKey: string | null
   inputSnap: string | null
   outputSnap: string | null
-  toolCalls: string | null
   tokensUsed: number | null
   error: string | null
   startedAt: Date | null
@@ -72,7 +70,6 @@ export type AgentRunCountAggregateOutputType = {
   lockKey: number
   inputSnap: number
   outputSnap: number
-  toolCalls: number
   tokensUsed: number
   error: number
   startedAt: number
@@ -97,7 +94,6 @@ export type AgentRunMinAggregateInputType = {
   lockKey?: true
   inputSnap?: true
   outputSnap?: true
-  toolCalls?: true
   tokensUsed?: true
   error?: true
   startedAt?: true
@@ -112,7 +108,6 @@ export type AgentRunMaxAggregateInputType = {
   lockKey?: true
   inputSnap?: true
   outputSnap?: true
-  toolCalls?: true
   tokensUsed?: true
   error?: true
   startedAt?: true
@@ -127,7 +122,6 @@ export type AgentRunCountAggregateInputType = {
   lockKey?: true
   inputSnap?: true
   outputSnap?: true
-  toolCalls?: true
   tokensUsed?: true
   error?: true
   startedAt?: true
@@ -229,7 +223,6 @@ export type AgentRunGroupByOutputType = {
   lockKey: string | null
   inputSnap: string | null
   outputSnap: string | null
-  toolCalls: string | null
   tokensUsed: number
   error: string | null
   startedAt: Date
@@ -267,7 +260,6 @@ export type AgentRunWhereInput = {
   lockKey?: Prisma.StringNullableFilter<"AgentRun"> | string | null
   inputSnap?: Prisma.StringNullableFilter<"AgentRun"> | string | null
   outputSnap?: Prisma.StringNullableFilter<"AgentRun"> | string | null
-  toolCalls?: Prisma.StringNullableFilter<"AgentRun"> | string | null
   tokensUsed?: Prisma.IntFilter<"AgentRun"> | number
   error?: Prisma.StringNullableFilter<"AgentRun"> | string | null
   startedAt?: Prisma.DateTimeFilter<"AgentRun"> | Date | string
@@ -284,7 +276,6 @@ export type AgentRunOrderByWithRelationInput = {
   lockKey?: Prisma.SortOrderInput | Prisma.SortOrder
   inputSnap?: Prisma.SortOrderInput | Prisma.SortOrder
   outputSnap?: Prisma.SortOrderInput | Prisma.SortOrder
-  toolCalls?: Prisma.SortOrderInput | Prisma.SortOrder
   tokensUsed?: Prisma.SortOrder
   error?: Prisma.SortOrderInput | Prisma.SortOrder
   startedAt?: Prisma.SortOrder
@@ -304,7 +295,6 @@ export type AgentRunWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.StringFilter<"AgentRun"> | string
   inputSnap?: Prisma.StringNullableFilter<"AgentRun"> | string | null
   outputSnap?: Prisma.StringNullableFilter<"AgentRun"> | string | null
-  toolCalls?: Prisma.StringNullableFilter<"AgentRun"> | string | null
   tokensUsed?: Prisma.IntFilter<"AgentRun"> | number
   error?: Prisma.StringNullableFilter<"AgentRun"> | string | null
   startedAt?: Prisma.DateTimeFilter<"AgentRun"> | Date | string
@@ -321,7 +311,6 @@ export type AgentRunOrderByWithAggregationInput = {
   lockKey?: Prisma.SortOrderInput | Prisma.SortOrder
   inputSnap?: Prisma.SortOrderInput | Prisma.SortOrder
   outputSnap?: Prisma.SortOrderInput | Prisma.SortOrder
-  toolCalls?: Prisma.SortOrderInput | Prisma.SortOrder
   tokensUsed?: Prisma.SortOrder
   error?: Prisma.SortOrderInput | Prisma.SortOrder
   startedAt?: Prisma.SortOrder
@@ -344,7 +333,6 @@ export type AgentRunScalarWhereWithAggregatesInput = {
   lockKey?: Prisma.StringNullableWithAggregatesFilter<"AgentRun"> | string | null
   inputSnap?: Prisma.StringNullableWithAggregatesFilter<"AgentRun"> | string | null
   outputSnap?: Prisma.StringNullableWithAggregatesFilter<"AgentRun"> | string | null
-  toolCalls?: Prisma.StringNullableWithAggregatesFilter<"AgentRun"> | string | null
   tokensUsed?: Prisma.IntWithAggregatesFilter<"AgentRun"> | number
   error?: Prisma.StringNullableWithAggregatesFilter<"AgentRun"> | string | null
   startedAt?: Prisma.DateTimeWithAggregatesFilter<"AgentRun"> | Date | string
@@ -357,7 +345,6 @@ export type AgentRunCreateInput = {
   lockKey?: string | null
   inputSnap?: string | null
   outputSnap?: string | null
-  toolCalls?: string | null
   tokensUsed?: number
   error?: string | null
   startedAt?: Date | string
@@ -374,7 +361,6 @@ export type AgentRunUncheckedCreateInput = {
   lockKey?: string | null
   inputSnap?: string | null
   outputSnap?: string | null
-  toolCalls?: string | null
   tokensUsed?: number
   error?: string | null
   startedAt?: Date | string
@@ -387,7 +373,6 @@ export type AgentRunUpdateInput = {
   lockKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   outputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  toolCalls?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tokensUsed?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -404,7 +389,6 @@ export type AgentRunUncheckedUpdateInput = {
   lockKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   outputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  toolCalls?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tokensUsed?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -419,7 +403,6 @@ export type AgentRunCreateManyInput = {
   lockKey?: string | null
   inputSnap?: string | null
   outputSnap?: string | null
-  toolCalls?: string | null
   tokensUsed?: number
   error?: string | null
   startedAt?: Date | string
@@ -432,7 +415,6 @@ export type AgentRunUpdateManyMutationInput = {
   lockKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   outputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  toolCalls?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tokensUsed?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -447,7 +429,6 @@ export type AgentRunUncheckedUpdateManyInput = {
   lockKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   outputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  toolCalls?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tokensUsed?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -472,7 +453,6 @@ export type AgentRunCountOrderByAggregateInput = {
   lockKey?: Prisma.SortOrder
   inputSnap?: Prisma.SortOrder
   outputSnap?: Prisma.SortOrder
-  toolCalls?: Prisma.SortOrder
   tokensUsed?: Prisma.SortOrder
   error?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
@@ -491,7 +471,6 @@ export type AgentRunMaxOrderByAggregateInput = {
   lockKey?: Prisma.SortOrder
   inputSnap?: Prisma.SortOrder
   outputSnap?: Prisma.SortOrder
-  toolCalls?: Prisma.SortOrder
   tokensUsed?: Prisma.SortOrder
   error?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
@@ -506,7 +485,6 @@ export type AgentRunMinOrderByAggregateInput = {
   lockKey?: Prisma.SortOrder
   inputSnap?: Prisma.SortOrder
   outputSnap?: Prisma.SortOrder
-  toolCalls?: Prisma.SortOrder
   tokensUsed?: Prisma.SortOrder
   error?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
@@ -607,7 +585,6 @@ export type AgentRunCreateWithoutUserInput = {
   lockKey?: string | null
   inputSnap?: string | null
   outputSnap?: string | null
-  toolCalls?: string | null
   tokensUsed?: number
   error?: string | null
   startedAt?: Date | string
@@ -622,7 +599,6 @@ export type AgentRunUncheckedCreateWithoutUserInput = {
   lockKey?: string | null
   inputSnap?: string | null
   outputSnap?: string | null
-  toolCalls?: string | null
   tokensUsed?: number
   error?: string | null
   startedAt?: Date | string
@@ -666,7 +642,6 @@ export type AgentRunScalarWhereInput = {
   lockKey?: Prisma.StringNullableFilter<"AgentRun"> | string | null
   inputSnap?: Prisma.StringNullableFilter<"AgentRun"> | string | null
   outputSnap?: Prisma.StringNullableFilter<"AgentRun"> | string | null
-  toolCalls?: Prisma.StringNullableFilter<"AgentRun"> | string | null
   tokensUsed?: Prisma.IntFilter<"AgentRun"> | number
   error?: Prisma.StringNullableFilter<"AgentRun"> | string | null
   startedAt?: Prisma.DateTimeFilter<"AgentRun"> | Date | string
@@ -679,7 +654,6 @@ export type AgentRunCreateWithoutAgentInput = {
   lockKey?: string | null
   inputSnap?: string | null
   outputSnap?: string | null
-  toolCalls?: string | null
   tokensUsed?: number
   error?: string | null
   startedAt?: Date | string
@@ -694,7 +668,6 @@ export type AgentRunUncheckedCreateWithoutAgentInput = {
   lockKey?: string | null
   inputSnap?: string | null
   outputSnap?: string | null
-  toolCalls?: string | null
   tokensUsed?: number
   error?: string | null
   startedAt?: Date | string
@@ -734,7 +707,6 @@ export type AgentRunCreateManyUserInput = {
   lockKey?: string | null
   inputSnap?: string | null
   outputSnap?: string | null
-  toolCalls?: string | null
   tokensUsed?: number
   error?: string | null
   startedAt?: Date | string
@@ -747,7 +719,6 @@ export type AgentRunUpdateWithoutUserInput = {
   lockKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   outputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  toolCalls?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tokensUsed?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -762,7 +733,6 @@ export type AgentRunUncheckedUpdateWithoutUserInput = {
   lockKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   outputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  toolCalls?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tokensUsed?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -776,7 +746,6 @@ export type AgentRunUncheckedUpdateManyWithoutUserInput = {
   lockKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   outputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  toolCalls?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tokensUsed?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -790,7 +759,6 @@ export type AgentRunCreateManyAgentInput = {
   lockKey?: string | null
   inputSnap?: string | null
   outputSnap?: string | null
-  toolCalls?: string | null
   tokensUsed?: number
   error?: string | null
   startedAt?: Date | string
@@ -803,7 +771,6 @@ export type AgentRunUpdateWithoutAgentInput = {
   lockKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   outputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  toolCalls?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tokensUsed?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -818,7 +785,6 @@ export type AgentRunUncheckedUpdateWithoutAgentInput = {
   lockKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   outputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  toolCalls?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tokensUsed?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -832,7 +798,6 @@ export type AgentRunUncheckedUpdateManyWithoutAgentInput = {
   lockKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   outputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  toolCalls?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tokensUsed?: Prisma.IntFieldUpdateOperationsInput | number
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -849,7 +814,6 @@ export type AgentRunSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   lockKey?: boolean
   inputSnap?: boolean
   outputSnap?: boolean
-  toolCalls?: boolean
   tokensUsed?: boolean
   error?: boolean
   startedAt?: boolean
@@ -866,7 +830,6 @@ export type AgentRunSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   lockKey?: boolean
   inputSnap?: boolean
   outputSnap?: boolean
-  toolCalls?: boolean
   tokensUsed?: boolean
   error?: boolean
   startedAt?: boolean
@@ -883,7 +846,6 @@ export type AgentRunSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   lockKey?: boolean
   inputSnap?: boolean
   outputSnap?: boolean
-  toolCalls?: boolean
   tokensUsed?: boolean
   error?: boolean
   startedAt?: boolean
@@ -900,14 +862,13 @@ export type AgentRunSelectScalar = {
   lockKey?: boolean
   inputSnap?: boolean
   outputSnap?: boolean
-  toolCalls?: boolean
   tokensUsed?: boolean
   error?: boolean
   startedAt?: boolean
   finishedAt?: boolean
 }
 
-export type AgentRunOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "agentId" | "status" | "lockKey" | "inputSnap" | "outputSnap" | "toolCalls" | "tokensUsed" | "error" | "startedAt" | "finishedAt", ExtArgs["result"]["agentRun"]>
+export type AgentRunOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "agentId" | "status" | "lockKey" | "inputSnap" | "outputSnap" | "tokensUsed" | "error" | "startedAt" | "finishedAt", ExtArgs["result"]["agentRun"]>
 export type AgentRunInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   agent?: boolean | Prisma.AgentRun$agentArgs<ExtArgs>
@@ -942,7 +903,6 @@ export type $AgentRunPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     lockKey: string | null
     inputSnap: string | null
     outputSnap: string | null
-    toolCalls: string | null
     tokensUsed: number
     error: string | null
     startedAt: Date
@@ -1379,7 +1339,6 @@ export interface AgentRunFieldRefs {
   readonly lockKey: Prisma.FieldRef<"AgentRun", 'String'>
   readonly inputSnap: Prisma.FieldRef<"AgentRun", 'String'>
   readonly outputSnap: Prisma.FieldRef<"AgentRun", 'String'>
-  readonly toolCalls: Prisma.FieldRef<"AgentRun", 'String'>
   readonly tokensUsed: Prisma.FieldRef<"AgentRun", 'Int'>
   readonly error: Prisma.FieldRef<"AgentRun", 'String'>
   readonly startedAt: Prisma.FieldRef<"AgentRun", 'DateTime'>

@@ -118,13 +118,3 @@ export type AgentMessage = Prisma.AgentMessageModel
  * 
  */
 export type IntegrationAccount = Prisma.IntegrationAccountModel
-/**
- * Model TimerSettings
- * 
- */
-export type TimerSettings = Prisma.TimerSettingsModel
-/**
- * Model Reminder
- * 
- */
-export type Reminder = Prisma.ReminderModel

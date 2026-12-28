@@ -412,9 +412,7 @@ export const ModelName = {
   AgentTool: 'AgentTool',
   AgentRun: 'AgentRun',
   AgentMessage: 'AgentMessage',
-  IntegrationAccount: 'IntegrationAccount',
-  TimerSettings: 'TimerSettings',
-  Reminder: 'Reminder'
+  IntegrationAccount: 'IntegrationAccount'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -430,7 +428,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "subscription" | "billingEvent" | "emailVerificationToken" | "passwordResetToken" | "task" | "appointment" | "diaryEntry" | "agent" | "agentTemplate" | "modelKey" | "agentTool" | "agentRun" | "agentMessage" | "integrationAccount" | "timerSettings" | "reminder"
+    modelProps: "user" | "session" | "subscription" | "billingEvent" | "emailVerificationToken" | "passwordResetToken" | "task" | "appointment" | "diaryEntry" | "agent" | "agentTemplate" | "modelKey" | "agentTool" | "agentRun" | "agentMessage" | "integrationAccount"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1618,154 +1616,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    TimerSettings: {
-      payload: Prisma.$TimerSettingsPayload<ExtArgs>
-      fields: Prisma.TimerSettingsFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.TimerSettingsFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimerSettingsPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.TimerSettingsFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimerSettingsPayload>
-        }
-        findFirst: {
-          args: Prisma.TimerSettingsFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimerSettingsPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.TimerSettingsFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimerSettingsPayload>
-        }
-        findMany: {
-          args: Prisma.TimerSettingsFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimerSettingsPayload>[]
-        }
-        create: {
-          args: Prisma.TimerSettingsCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimerSettingsPayload>
-        }
-        createMany: {
-          args: Prisma.TimerSettingsCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.TimerSettingsCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimerSettingsPayload>[]
-        }
-        delete: {
-          args: Prisma.TimerSettingsDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimerSettingsPayload>
-        }
-        update: {
-          args: Prisma.TimerSettingsUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimerSettingsPayload>
-        }
-        deleteMany: {
-          args: Prisma.TimerSettingsDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.TimerSettingsUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.TimerSettingsUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimerSettingsPayload>[]
-        }
-        upsert: {
-          args: Prisma.TimerSettingsUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimerSettingsPayload>
-        }
-        aggregate: {
-          args: Prisma.TimerSettingsAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateTimerSettings>
-        }
-        groupBy: {
-          args: Prisma.TimerSettingsGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.TimerSettingsGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.TimerSettingsCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.TimerSettingsCountAggregateOutputType> | number
-        }
-      }
-    }
-    Reminder: {
-      payload: Prisma.$ReminderPayload<ExtArgs>
-      fields: Prisma.ReminderFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.ReminderFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReminderPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.ReminderFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReminderPayload>
-        }
-        findFirst: {
-          args: Prisma.ReminderFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReminderPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.ReminderFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReminderPayload>
-        }
-        findMany: {
-          args: Prisma.ReminderFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReminderPayload>[]
-        }
-        create: {
-          args: Prisma.ReminderCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReminderPayload>
-        }
-        createMany: {
-          args: Prisma.ReminderCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.ReminderCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReminderPayload>[]
-        }
-        delete: {
-          args: Prisma.ReminderDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReminderPayload>
-        }
-        update: {
-          args: Prisma.ReminderUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReminderPayload>
-        }
-        deleteMany: {
-          args: Prisma.ReminderDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.ReminderUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.ReminderUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReminderPayload>[]
-        }
-        upsert: {
-          args: Prisma.ReminderUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReminderPayload>
-        }
-        aggregate: {
-          args: Prisma.ReminderAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateReminder>
-        }
-        groupBy: {
-          args: Prisma.ReminderGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ReminderGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.ReminderCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ReminderCountAggregateOutputType> | number
-        }
-      }
-    }
   }
 } & {
   other: {
@@ -1965,7 +1815,6 @@ export const AgentTemplateScalarFieldEnum = {
   defaultSources: 'defaultSources',
   defaultTools: 'defaultTools',
   defaultOutput: 'defaultOutput',
-  configSchema: 'configSchema',
   sortOrder: 'sortOrder',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -2008,7 +1857,6 @@ export const AgentRunScalarFieldEnum = {
   lockKey: 'lockKey',
   inputSnap: 'inputSnap',
   outputSnap: 'outputSnap',
-  toolCalls: 'toolCalls',
   tokensUsed: 'tokensUsed',
   error: 'error',
   startedAt: 'startedAt',
@@ -2044,30 +1892,6 @@ export const IntegrationAccountScalarFieldEnum = {
 } as const
 
 export type IntegrationAccountScalarFieldEnum = (typeof IntegrationAccountScalarFieldEnum)[keyof typeof IntegrationAccountScalarFieldEnum]
-
-
-export const TimerSettingsScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  presets: 'presets',
-  soundOn: 'soundOn',
-  notificationsOn: 'notificationsOn'
-} as const
-
-export type TimerSettingsScalarFieldEnum = (typeof TimerSettingsScalarFieldEnum)[keyof typeof TimerSettingsScalarFieldEnum]
-
-
-export const ReminderScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  kind: 'kind',
-  message: 'message',
-  level: 'level',
-  createdAt: 'createdAt',
-  lastEscalatedAt: 'lastEscalatedAt'
-} as const
-
-export type ReminderScalarFieldEnum = (typeof ReminderScalarFieldEnum)[keyof typeof ReminderScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2430,8 +2254,6 @@ export type GlobalOmitConfig = {
   agentRun?: Prisma.AgentRunOmit
   agentMessage?: Prisma.AgentMessageOmit
   integrationAccount?: Prisma.IntegrationAccountOmit
-  timerSettings?: Prisma.TimerSettingsOmit
-  reminder?: Prisma.ReminderOmit
 }
 
 /* Types for Logging */
