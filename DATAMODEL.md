@@ -1,8 +1,9 @@
 # DATAMODEL.md — data contract & backend specification
 
-Source of truth for the data that flows between the frontend and the backend. Future agents
-implementing the backend (Prisma ORM + Postgres) or changing frontend entity shapes must keep
-this file in sync (see the rule in `AGENTS.md`).
+Rules and reasons behind the data that flows between the frontend and the backend. Shapes live
+in code where they can be checked: the task API in `packages/contract`, the database in
+`apps/backend/prisma/schema.prisma`. For entities not yet in the contract, the tables here are
+still the reference, so keep them in sync (see `AGENTS.md`).
 
 > **Status: PARTIAL.** Auth, Tasks, Calendar, Diary, and the **Agent platform** are implemented
 > end-to-end: Hono API on Cloudflare Workers → Postgres via Prisma, transactional email via
@@ -76,19 +77,12 @@ Verification/reset links are single-use tokens stored hashed... see schema §3.
 
 ### Task (Notes / kanban)
 
-Front source: `apps/web/src/global/stores/useNotesStore.ts` — `NoteTask`, `TaskStatus`, `TaskPriority`.
+Fields and request bodies: `packages/contract/src/task.ts`.
 
-| Field      | Type               | Notes                                                        |
-| ---------- | ------------------ | ------------------------------------------------------------ |
-| `id`       | string (cuid)      | may be client-generated and sent in `POST` body              |
-| `title`    | string             | required                                                     |
-| `text`     | string             | defaults `""`                                                |
-| `priority` | `low \| medium \| high \| daily` | defaults `medium`; `daily` tasks auto-reset to `todo` on their next day |
-| `status`   | `todo \| doing \| done` | derived from board column; stored as a column             |
-| `position` | int                | stable ordering within a status column (drag & drop order)   |
-| `dueDate`  | `string \| null`   | `YYYY-MM-DD` or `null`                                       |
-| `createdAt`| datetime           | client sends epoch ms → API stores ISO                       |
-| `doneAt`   | `datetime \| null` | set when status becomes `done` via `/move`; cleared leaving `done` |
+- `id` may be client-generated and sent in the `POST` body.
+- `priority: daily` tasks auto-reset to `todo` on their next day.
+- `createdAt` is sent as epoch ms and returned as ISO.
+- `doneAt` is set when a task moves to `done` and cleared when it leaves.
 
 Board = `{ todo: NoteTask[], doing: NoteTask[], done: NoteTask[] }`; storage flattens into
 `status` + `position`. Ordering invariant: **dense, unique positions per `(userId, status)`**.
@@ -242,234 +236,7 @@ leaks). Cost is one TCP+handshake per request (~10-30 ms local). `databaseUrl(en
 bound `HYPERDRIVE.connectionString` when present, so production can move to Hyperdrive without
 changing controllers; local dev and tests keep using `DATABASE_URL`.
 
-```prisma
-generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
-  runtime  = "workerd"
-}
-
-datasource db {
-  provider = "postgresql"
-}
-
-model User {
-  id                    String    @id @default(cuid())
-  email                 String    @unique
-  name                  String
-  passwordHash          String
-  emailVerified         Boolean   @default(false)
-  sessions              Session[] // { id, userId, tokenDigest @unique, expiresAt, createdAt }
-
-  createdAt updatedAt /* standard */
-
-  tasks             Task[]
-  appointments      Appointment[]
-  diaryEntries      DiaryEntry[]
-  agents            Agent[]
-  verificationToken EmailVerificationToken?
-  resetToken        PasswordResetToken?
-}
-
-model EmailVerificationToken {
-  id        String   @id @default(cuid())
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  userId    String   @unique
-  token     String   @unique // opaque, one per user (upserted)
-  expiresAt DateTime
-  createdAt DateTime @default(now())
-}
-
-model Subscription {
-  id                 String   @id @default(cuid())
-  userId             String   @unique
-  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  plan               String   @default("free") // free | pro | teams | industry
-  status             String   @default("active")
-  provider           String?  // "stripe"
-  customerId         String?  @unique
-  subscriptionId     String?  @unique
-  currentPeriodEnd   DateTime?
-  cancelAtPeriodEnd  Boolean  @default(false)
-  createdAt          DateTime @default(now())
-  updatedAt          DateTime @updatedAt
-}
-
-model BillingEvent {
-  id          String   @id // provider event id
-  type        String
-  processedAt DateTime @default(now())
-}
-
-model PasswordResetToken {
-  id        String   @id @default(cuid())
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  userId    String   @unique
-  token     String   @unique // opaque, one per user (upserted)
-  expiresAt DateTime
-  createdAt DateTime @default(now())
-}
-
-enum TaskStatus   { todo doing done }
-enum TaskPriority { low medium high daily }
-enum CalendarEventKind { appointment birthday task }
-enum Mood         { great good okay low rough }
-
-model Task {
-  id        String       @id @default(cuid())
-  userId    String
-  title     String
-  text      String       @default("")
-  priority  TaskPriority @default(medium)
-  status    TaskStatus   @default(todo)
-  position  Int          @default(0)
-  dueDate   String? // "YYYY-MM-DD"
-  createdAt DateTime     @default(now())
-  doneAt    DateTime?
-
-  @@unique([userId, status, position])
-  @@index([userId, status])
-}
-
-model Appointment {
-  id        String             @id @default(cuid())
-  userId    String
-  kind      CalendarEventKind  @default(appointment)
-  title     String
-  date      String // "YYYY-MM-DD"
-  startTime String // "HH:mm"
-  endTime   String?
-  color     String
-  notes     String             @default("")
-  @@index([userId, date])
-}
-
-model DiaryEntry {
-  id        String   @id @default(cuid())
-  userId    String
-  date      String // "YYYY-MM-DD"
-  title     String
-  content   String
-  mood      Mood     @default(okay)
-  tags      String[] @default([])
-  hidden    Boolean  @default(false)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  @@index([userId, date])
-}
-
-model Agent {
-  id           String          @id @default(cuid())
-  userId       String
-  templateId   String?
-  name         String
-  role         String
-  icon         String
-  color        String
-  description  String
-  preferences  String[]        @default([])
-  sources      String[]         @default([])
-  output       AgentOutputType[] @default([message])  // set of destinations; see "Output destinations"
-  prompt       String?
-  draftOnly    Boolean          @default(true)
-  modelKeyId   String?
-  maxTokens    Int              @default(2000)
-  lastRunAt    DateTime?
-  runCount     Int              @default(0)
-  createdAt    DateTime         @default(now())
-  updatedAt    DateTime         @updatedAt
-  runs         AgentRun[]
-  messages     AgentMessage[]
-  tools        AgentTool[]
-  modelKey     ModelKey?         @relation(fields: [modelKeyId], references: [id])
-  template     AgentTemplate?    @relation(fields: [templateId], references: [id])
-}
-
-enum AgentOutputType  { message note calendar }  // `email` retired — it resolved to the inbox anyway
-
-model AgentTemplate {
-  id             String           @id @default(cuid())
-  slug           String           @unique
-  name           String
-  description    String
-  category       String
-  icon           String
-  requiresOAuth  String? // "gmail" | null
-  defaultRole    String
-  defaultPrompt  String
-  defaultSources String[]         @default([])
-  defaultTools   String[]         @default([])
-  defaultOutput  AgentOutputType[] @default([message])
-  sortOrder      Int              @default(0)
-  createdAt      DateTime         @default(now())
-  updatedAt      DateTime         @updatedAt
-  agents         Agent[]
-}
-
-model ModelKey {
-  id           String   @id @default(cuid())
-  userId       String
-  provider     String   // normalized to: openrouter | deepseek | groq | openai | anthropic
-  label        String
-  apiKeyEnc    String   // AES-256-GCM
-  baseUrl      String?  // resolved on create; the agent run uses this, never a hardcoded default
-  defaultModel String
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
-  agents       Agent[]
-  @@unique([userId, provider, label])
-}
-
-model AgentTool {
-  id       String  @id @default(cuid())
-  agentId  String
-  toolName String
-  enabled  Boolean @default(false)
-  config   Json?
-  @@unique([agentId, toolName])
-  @@index([agentId])
-}
-
-model AgentRun {
-  id         String   @id @default(cuid())
-  userId     String
-  agentId    String?  // null once the agent is deleted; the run still counts towards usage
-  status     String   @default("running") // running | success | failed | skipped
-  lockKey    String?  @unique // agentId while running; null when finished
-  inputSnap  String?
-  outputSnap String?
-  tokensUsed Int      @default(0)
-  error      String?
-  startedAt  DateTime @default(now())
-  finishedAt DateTime?
-  @@index([userId, agentId, startedAt])
-}
-
-model AgentMessage {
-  id        String   @id @default(cuid())
-  userId    String
-  agentId   String
-  title     String
-  body      String   // markdown
-  read      Boolean  @default(false)
-  createdAt DateTime @default(now())
-  @@index([userId, read])
-}
-
-model IntegrationAccount {
-  id          String   @id @default(cuid())
-  userId      String
-  provider    String   // "gmail"
-  email       String?
-  scope       String[] @default([])
-  tokenEnc    String   // AES-256-GCM
-  tokenExpiry DateTime?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  @@unique([userId, provider, email])
-}
-
-```
+The schema is `apps/backend/prisma/schema.prisma`; it is not copied here.
 
 Verification, reset, and refresh tokens are stored as **SHA-256 digests**; only the raw token
 in the email link/response can be used. A database leak therefore does not yield a usable
@@ -512,13 +279,9 @@ Error codes used: `EMAIL_TAKEN`, `INVALID_CREDENTIALS`, `EMAIL_UNVERIFIED`, `UNA
 
 ### Tasks (implemented)
 
-| Method | Path                  | Body / Query                  | Returns |
-| ------ | --------------------- | ----------------------------- | ------- |
-| GET    | `/api/tasks`          | `?status=todo\|doing\|done`  | `{ data: Task[] }`, ordered by status then position |
-| POST   | `/api/tasks`          | `{ id?, title, text?, priority?, dueDate?, createdAt? }`; `status` forced `todo`, `position` appended | `201 { data: Task }` |
-| PATCH  | `/api/tasks/:id`      | `{ title?, text?, priority?, dueDate? }` (scalars only) | `{ data: Task }` |
-| PATCH  | `/api/tasks/:id/move` | `{ to, toIndex? }`            | `{ data: Task }` |
-| DELETE | `/api/tasks/:id`      | —                             | `204` |
+Bodies and responses: `packages/contract/src/task.ts`. Routes: `GET` and `POST /api/tasks`,
+`PATCH` and `DELETE /api/tasks/:id`, `PATCH /api/tasks/:id/move`. New tasks always start in
+`todo`, appended at the end.
 
 `/move` semantics mirror store `moveTask`: status `done` stamps `doneAt`, leaving `done` clears
 it; source column is re-densified and the target column is rearranged in a transaction

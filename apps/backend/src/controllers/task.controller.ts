@@ -1,82 +1,71 @@
 import type { Context } from 'hono'
-import { z } from 'zod'
+import {
+  createTask,
+  listTasksQuery,
+  moveTask,
+  taskId as idSchema,
+  updateTask,
+  type Task,
+} from '@ontrack/contract'
+import type { Task as TaskRow } from '../generated/prisma/client'
 import { prismaClient } from '../db'
 import { fail, ok } from '../lib/http'
 import { handle, validateBody, validateQuery } from '../lib/validate'
 import * as tasksService from '../services/task.service'
 
-const idSchema = z.string().min(1).max(100)
-
 const badParam = (c: Context) => fail(c, 'VALIDATION', 'Invalid task id', 400)
 
-const createTaskSchema = z.object({
-  id: idSchema.optional(),
-  title: z.string().trim().min(1, 'Title is required').max(200),
-  text: z.string().max(20_000).optional().default(''),
-  priority: z.enum(['low', 'medium', 'high', 'daily']).optional().default('medium'),
-  dueDate: z
-    .union([z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD'), z.null()])
-    .optional()
-    .default(null),
-  createdAt: z.number().int().positive().optional().nullable(),
-})
-
-const updateTaskSchema = z.object({
-  title: z.string().trim().min(1).max(200).optional(),
-  text: z.string().max(20_000).optional(),
-  priority: z.enum(['low', 'medium', 'high', 'daily']).optional(),
-  dueDate: z
-    .union([z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD'), z.null()])
-    .optional(),
-})
-
-const moveTaskSchema = z.object({
-  to: z.enum(['todo', 'doing', 'done']),
-  toIndex: z.number().int().min(0).optional(),
-})
-
-const listQuerySchema = z.object({
-  status: z.enum(['todo', 'doing', 'done']).optional(),
+/** The compiler checks this against the contract the web app reads. */
+const toWire = (row: TaskRow): Task => ({
+  id: row.id,
+  title: row.title,
+  text: row.text,
+  priority: row.priority,
+  status: row.status,
+  position: row.position,
+  dueDate: row.dueDate,
+  createdAt: row.createdAt.toISOString(),
+  doneAt: row.doneAt?.toISOString() ?? null,
 })
 
 export const handleListTasks = (c: Context) =>
   handle(c, async () => {
-    const query = validateQuery(c, listQuerySchema)
+    const query = validateQuery(c, listTasksQuery)
     if (!query.ok) return query.response
     const db = prismaClient(c.env)
     const tasks = await tasksService.listTasks(db, c.get('userId'), query.data.status)
-    return ok(c, tasks)
+    return ok(c, tasks.map(toWire))
   })
 
 export const handleCreateTask = (c: Context) =>
   handle(c, async () => {
-    const body = await validateBody(c, createTaskSchema)
+    const body = await validateBody(c, createTask)
     if (!body.ok) return body.response
     const db = prismaClient(c.env)
     const task = await tasksService.createTask(db, c.get('userId'), body.data)
-    return ok(c, task, 201)
+    return ok(c, toWire(task), 201)
   })
 
 export const handleUpdateTask = (c: Context) =>
   handle(c, async () => {
     const taskId = idGuard(c, c.req.param('id'))
     if (!taskId) return badParam(c)
-    const body = await validateBody(c, updateTaskSchema)
+    const body = await validateBody(c, updateTask)
     if (!body.ok) return body.response
     const db = prismaClient(c.env)
     const task = await tasksService.updateTask(db, c.get('userId'), taskId, body.data)
-    return ok(c, task)
+    return ok(c, toWire(task))
   })
 
 export const handleMoveTask = (c: Context) =>
   handle(c, async () => {
     const taskId = idGuard(c, c.req.param('id'))
     if (!taskId) return badParam(c)
-    const body = await validateBody(c, moveTaskSchema)
+    const body = await validateBody(c, moveTask)
     if (!body.ok) return body.response
     const db = prismaClient(c.env)
     const task = await tasksService.moveTask(db, c.get('userId'), taskId, body.data)
-    return ok(c, task)
+    return ok(c, toWire(task!))
   })
 
 export const handleDeleteTask = (c: Context) =>
