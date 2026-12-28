@@ -1,8 +1,9 @@
-import { app, BrowserWindow, ipcMain, Menu, nativeImage, screen, Tray } from 'electron'
+import { app, BrowserWindow, ipcMain, Menu, nativeImage, screen, shell, Tray } from 'electron'
 import isDev from 'electron-is-dev'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'url'
+import { allowedInApp, isAppUrl, isWebLink } from './navigation'
 
 const DASHBOARD_QUERY = 'widget=1'
 const DASHBOARD_HASH = '/dashboard'
@@ -200,6 +201,20 @@ ipcMain.handle('dashboard:ontop:get', () => {
 
 ipcMain.on('dashboard:show-main', () => {
   showMainWindow()
+})
+
+// Links can come from agent output (email, news), so they open in the real browser.
+app.on('web-contents-created', (_event, contents) => {
+  contents.setWindowOpenHandler(({ url }) => {
+    if (isWebLink(url)) void shell.openExternal(url)
+    return { action: 'deny' }
+  })
+  contents.on('will-navigate', (event, url) => {
+    // Only guard leaving the app; Google and Stripe pages may navigate freely.
+    if (!isAppUrl(contents.getURL()) || allowedInApp(url)) return
+    event.preventDefault()
+    if (isWebLink(url)) void shell.openExternal(url)
+  })
 })
 
 app.whenReady().then(() => {
