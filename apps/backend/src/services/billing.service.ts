@@ -128,6 +128,12 @@ export async function createCheckoutSession(
   interval: BillingInterval,
   env: Env
 ): Promise<string> {
+  // A second checkout would bill the same person twice; send them to manage the first.
+  const current = await db.subscription.findUnique({ where: { userId } })
+  if (current?.subscriptionId && ['active', 'trialing', 'past_due'].includes(current.status)) {
+    return createPortalSession(db, userId, env)
+  }
+
   const stripe = stripeClient(env)
   const price = priceId(env, interval)
   const customer = await ensureCustomer(db, userId, env)
