@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { TOOL_REGISTRY, listAvailableTools } from '../apps/backend/src/lib/tool-registry.ts'
+import { TOOL_REGISTRY } from '../apps/backend/src/lib/tool-registry.ts'
 
 test('tool registry contains only the tools the runner executes', () => {
   assert.deepEqual(
@@ -32,8 +32,4 @@ test('gmail tools require gmail OAuth; others do not', () => {
       assert.equal(tool.requiresOAuth, null)
     }
   }
-})
-
-test('listAvailableTools returns the registry', () => {
-  assert.equal(listAvailableTools(), TOOL_REGISTRY)
 })

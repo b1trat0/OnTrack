@@ -23,7 +23,3 @@ export const TOOL_REGISTRY: ToolDefinition[] = [
   { name: 'email_read', label: 'Read Emails', description: 'Read emails from your inbox', category: 'data', icon: 'Mail', requiresOAuth: 'gmail' },
   { name: 'news_read', label: 'Read News', description: 'Read latest news articles', category: 'data', icon: 'Newspaper', requiresOAuth: null },
 ]
-
-export function listAvailableTools(): ToolDefinition[] {
-  return TOOL_REGISTRY
-}

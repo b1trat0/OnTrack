@@ -6,7 +6,6 @@ import appointmentRouter from './routes/appointment.router'
 import diaryRouter from './routes/diary.router'
 import agentsRouter from './routes/agents.router'
 import modelKeysRouter from './routes/model-keys.router'
-import toolsRouter from './routes/tools.router'
 import messagesRouter from './routes/messages.router'
 import templatesRouter from './routes/templates.router'
 import runsRouter from './routes/runs.router'
@@ -76,7 +75,6 @@ app.route('/api/diary', diaryRouter)
 app.route('/api/agents/messages', messagesRouter)
 app.route('/api/agents', agentsRouter)
 app.route('/api/model-keys', modelKeysRouter)
-app.route('/api/tools', toolsRouter)
 app.route('/api/templates', templatesRouter)
 app.route('/api/billing', billingRouter)
 app.route('/api', runsRouter)

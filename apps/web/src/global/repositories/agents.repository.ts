@@ -195,20 +195,3 @@ export async function listRuns(
   return api<AgentRunListDto>(`/api/agents/${encodeURIComponent(agentId)}/runs${qs}`)
 }
 
-export async function listAgentTools(agentId: string): Promise<AgentToolDto[]> {
-  return api<AgentToolDto[]>(`/api/tools/agents/${encodeURIComponent(agentId)}/tools`)
-}
-
-export async function updateAgentTool(
-  agentId: string,
-  toolName: string,
-  patch: { enabled?: boolean; config?: Record<string, unknown> | null }
-): Promise<AgentToolDto> {
-  return api<AgentToolDto>(
-    `/api/tools/agents/${encodeURIComponent(agentId)}/tools/${encodeURIComponent(toolName)}`,
-    {
-      method: 'PATCH',
-      body: JSON.stringify(patch),
-    }
-  )
-}
