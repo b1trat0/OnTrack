@@ -15,7 +15,6 @@ export type AgentTemplateDto = {
   defaultTools: string[]
   /** Destinations a new agent starts with. A set, like `Agent.output`. */
   defaultOutput: OutputType[]
-  configSchema?: Record<string, unknown> | null
   sortOrder: number
 }
 

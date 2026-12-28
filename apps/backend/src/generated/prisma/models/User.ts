@@ -215,8 +215,6 @@ export type UserWhereInput = {
   agentMessages?: Prisma.AgentMessageListRelationFilter
   modelKeys?: Prisma.ModelKeyListRelationFilter
   integrationAccounts?: Prisma.IntegrationAccountListRelationFilter
-  timerSettings?: Prisma.XOR<Prisma.TimerSettingsNullableScalarRelationFilter, Prisma.TimerSettingsWhereInput> | null
-  reminders?: Prisma.ReminderListRelationFilter
   verificationToken?: Prisma.XOR<Prisma.EmailVerificationTokenNullableScalarRelationFilter, Prisma.EmailVerificationTokenWhereInput> | null
   resetToken?: Prisma.XOR<Prisma.PasswordResetTokenNullableScalarRelationFilter, Prisma.PasswordResetTokenWhereInput> | null
   subscription?: Prisma.XOR<Prisma.SubscriptionNullableScalarRelationFilter, Prisma.SubscriptionWhereInput> | null
@@ -240,8 +238,6 @@ export type UserOrderByWithRelationInput = {
   agentMessages?: Prisma.AgentMessageOrderByRelationAggregateInput
   modelKeys?: Prisma.ModelKeyOrderByRelationAggregateInput
   integrationAccounts?: Prisma.IntegrationAccountOrderByRelationAggregateInput
-  timerSettings?: Prisma.TimerSettingsOrderByWithRelationInput
-  reminders?: Prisma.ReminderOrderByRelationAggregateInput
   verificationToken?: Prisma.EmailVerificationTokenOrderByWithRelationInput
   resetToken?: Prisma.PasswordResetTokenOrderByWithRelationInput
   subscription?: Prisma.SubscriptionOrderByWithRelationInput
@@ -268,8 +264,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   agentMessages?: Prisma.AgentMessageListRelationFilter
   modelKeys?: Prisma.ModelKeyListRelationFilter
   integrationAccounts?: Prisma.IntegrationAccountListRelationFilter
-  timerSettings?: Prisma.XOR<Prisma.TimerSettingsNullableScalarRelationFilter, Prisma.TimerSettingsWhereInput> | null
-  reminders?: Prisma.ReminderListRelationFilter
   verificationToken?: Prisma.XOR<Prisma.EmailVerificationTokenNullableScalarRelationFilter, Prisma.EmailVerificationTokenWhereInput> | null
   resetToken?: Prisma.XOR<Prisma.PasswordResetTokenNullableScalarRelationFilter, Prisma.PasswordResetTokenWhereInput> | null
   subscription?: Prisma.XOR<Prisma.SubscriptionNullableScalarRelationFilter, Prisma.SubscriptionWhereInput> | null
@@ -321,8 +315,6 @@ export type UserCreateInput = {
   agentMessages?: Prisma.AgentMessageCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenCreateNestedOneWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
@@ -346,8 +338,6 @@ export type UserUncheckedCreateInput = {
   agentMessages?: Prisma.AgentMessageUncheckedCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyUncheckedCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsUncheckedCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedOneWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
@@ -371,8 +361,6 @@ export type UserUpdateInput = {
   agentMessages?: Prisma.AgentMessageUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUpdateOneWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
@@ -396,8 +384,6 @@ export type UserUncheckedUpdateInput = {
   agentMessages?: Prisma.AgentMessageUncheckedUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUncheckedUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUncheckedUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateOneWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
@@ -658,34 +644,6 @@ export type UserUpdateOneRequiredWithoutIntegrationAccountsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutIntegrationAccountsInput, Prisma.UserUpdateWithoutIntegrationAccountsInput>, Prisma.UserUncheckedUpdateWithoutIntegrationAccountsInput>
 }
 
-export type UserCreateNestedOneWithoutTimerSettingsInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutTimerSettingsInput, Prisma.UserUncheckedCreateWithoutTimerSettingsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTimerSettingsInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutTimerSettingsNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutTimerSettingsInput, Prisma.UserUncheckedCreateWithoutTimerSettingsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTimerSettingsInput
-  upsert?: Prisma.UserUpsertWithoutTimerSettingsInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTimerSettingsInput, Prisma.UserUpdateWithoutTimerSettingsInput>, Prisma.UserUncheckedUpdateWithoutTimerSettingsInput>
-}
-
-export type UserCreateNestedOneWithoutRemindersInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutRemindersInput, Prisma.UserUncheckedCreateWithoutRemindersInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRemindersInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutRemindersNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutRemindersInput, Prisma.UserUncheckedCreateWithoutRemindersInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRemindersInput
-  upsert?: Prisma.UserUpsertWithoutRemindersInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRemindersInput, Prisma.UserUpdateWithoutRemindersInput>, Prisma.UserUncheckedUpdateWithoutRemindersInput>
-}
-
 export type UserCreateWithoutSessionsInput = {
   id?: string
   email: string
@@ -703,8 +661,6 @@ export type UserCreateWithoutSessionsInput = {
   agentMessages?: Prisma.AgentMessageCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenCreateNestedOneWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
@@ -727,8 +683,6 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   agentMessages?: Prisma.AgentMessageUncheckedCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyUncheckedCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsUncheckedCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedOneWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
@@ -767,8 +721,6 @@ export type UserUpdateWithoutSessionsInput = {
   agentMessages?: Prisma.AgentMessageUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUpdateOneWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
@@ -791,8 +743,6 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   agentMessages?: Prisma.AgentMessageUncheckedUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUncheckedUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUncheckedUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateOneWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
@@ -816,8 +766,6 @@ export type UserCreateWithoutSubscriptionInput = {
   agentMessages?: Prisma.AgentMessageCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenCreateNestedOneWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
 }
@@ -840,8 +788,6 @@ export type UserUncheckedCreateWithoutSubscriptionInput = {
   agentMessages?: Prisma.AgentMessageUncheckedCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyUncheckedCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsUncheckedCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedOneWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
 }
@@ -880,8 +826,6 @@ export type UserUpdateWithoutSubscriptionInput = {
   agentMessages?: Prisma.AgentMessageUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUpdateOneWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
 }
@@ -904,8 +848,6 @@ export type UserUncheckedUpdateWithoutSubscriptionInput = {
   agentMessages?: Prisma.AgentMessageUncheckedUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUncheckedUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUncheckedUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateOneWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
 }
@@ -928,8 +870,6 @@ export type UserCreateWithoutVerificationTokenInput = {
   agentMessages?: Prisma.AgentMessageCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
 }
@@ -952,8 +892,6 @@ export type UserUncheckedCreateWithoutVerificationTokenInput = {
   agentMessages?: Prisma.AgentMessageUncheckedCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyUncheckedCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsUncheckedCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
 }
@@ -992,8 +930,6 @@ export type UserUpdateWithoutVerificationTokenInput = {
   agentMessages?: Prisma.AgentMessageUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
 }
@@ -1016,8 +952,6 @@ export type UserUncheckedUpdateWithoutVerificationTokenInput = {
   agentMessages?: Prisma.AgentMessageUncheckedUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUncheckedUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUncheckedUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
 }
@@ -1040,8 +974,6 @@ export type UserCreateWithoutResetTokenInput = {
   agentMessages?: Prisma.AgentMessageCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
 }
@@ -1064,8 +996,6 @@ export type UserUncheckedCreateWithoutResetTokenInput = {
   agentMessages?: Prisma.AgentMessageUncheckedCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyUncheckedCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsUncheckedCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
 }
@@ -1104,8 +1034,6 @@ export type UserUpdateWithoutResetTokenInput = {
   agentMessages?: Prisma.AgentMessageUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
 }
@@ -1128,8 +1056,6 @@ export type UserUncheckedUpdateWithoutResetTokenInput = {
   agentMessages?: Prisma.AgentMessageUncheckedUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUncheckedUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUncheckedUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
 }
@@ -1151,8 +1077,6 @@ export type UserCreateWithoutTasksInput = {
   agentMessages?: Prisma.AgentMessageCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenCreateNestedOneWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
@@ -1175,8 +1099,6 @@ export type UserUncheckedCreateWithoutTasksInput = {
   agentMessages?: Prisma.AgentMessageUncheckedCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyUncheckedCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsUncheckedCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedOneWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
@@ -1215,8 +1137,6 @@ export type UserUpdateWithoutTasksInput = {
   agentMessages?: Prisma.AgentMessageUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUpdateOneWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
@@ -1239,8 +1159,6 @@ export type UserUncheckedUpdateWithoutTasksInput = {
   agentMessages?: Prisma.AgentMessageUncheckedUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUncheckedUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUncheckedUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateOneWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
@@ -1263,8 +1181,6 @@ export type UserCreateWithoutAppointmentsInput = {
   agentMessages?: Prisma.AgentMessageCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenCreateNestedOneWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
@@ -1287,8 +1203,6 @@ export type UserUncheckedCreateWithoutAppointmentsInput = {
   agentMessages?: Prisma.AgentMessageUncheckedCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyUncheckedCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsUncheckedCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedOneWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
@@ -1327,8 +1241,6 @@ export type UserUpdateWithoutAppointmentsInput = {
   agentMessages?: Prisma.AgentMessageUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUpdateOneWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
@@ -1351,8 +1263,6 @@ export type UserUncheckedUpdateWithoutAppointmentsInput = {
   agentMessages?: Prisma.AgentMessageUncheckedUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUncheckedUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUncheckedUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateOneWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
@@ -1375,8 +1285,6 @@ export type UserCreateWithoutDiaryEntriesInput = {
   agentMessages?: Prisma.AgentMessageCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenCreateNestedOneWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
@@ -1399,8 +1307,6 @@ export type UserUncheckedCreateWithoutDiaryEntriesInput = {
   agentMessages?: Prisma.AgentMessageUncheckedCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyUncheckedCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsUncheckedCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedOneWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
@@ -1439,8 +1345,6 @@ export type UserUpdateWithoutDiaryEntriesInput = {
   agentMessages?: Prisma.AgentMessageUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUpdateOneWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
@@ -1463,8 +1367,6 @@ export type UserUncheckedUpdateWithoutDiaryEntriesInput = {
   agentMessages?: Prisma.AgentMessageUncheckedUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUncheckedUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUncheckedUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateOneWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
@@ -1487,8 +1389,6 @@ export type UserCreateWithoutAgentsInput = {
   agentMessages?: Prisma.AgentMessageCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenCreateNestedOneWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
@@ -1511,8 +1411,6 @@ export type UserUncheckedCreateWithoutAgentsInput = {
   agentMessages?: Prisma.AgentMessageUncheckedCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyUncheckedCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsUncheckedCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedOneWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
@@ -1551,8 +1449,6 @@ export type UserUpdateWithoutAgentsInput = {
   agentMessages?: Prisma.AgentMessageUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUpdateOneWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
@@ -1575,8 +1471,6 @@ export type UserUncheckedUpdateWithoutAgentsInput = {
   agentMessages?: Prisma.AgentMessageUncheckedUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUncheckedUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUncheckedUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateOneWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
@@ -1599,8 +1493,6 @@ export type UserCreateWithoutModelKeysInput = {
   agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   agentMessages?: Prisma.AgentMessageCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenCreateNestedOneWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
@@ -1623,8 +1515,6 @@ export type UserUncheckedCreateWithoutModelKeysInput = {
   agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   agentMessages?: Prisma.AgentMessageUncheckedCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsUncheckedCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedOneWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
@@ -1663,8 +1553,6 @@ export type UserUpdateWithoutModelKeysInput = {
   agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   agentMessages?: Prisma.AgentMessageUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUpdateOneWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
@@ -1687,8 +1575,6 @@ export type UserUncheckedUpdateWithoutModelKeysInput = {
   agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   agentMessages?: Prisma.AgentMessageUncheckedUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUncheckedUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateOneWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
@@ -1711,8 +1597,6 @@ export type UserCreateWithoutAgentRunsInput = {
   agentMessages?: Prisma.AgentMessageCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenCreateNestedOneWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
@@ -1735,8 +1619,6 @@ export type UserUncheckedCreateWithoutAgentRunsInput = {
   agentMessages?: Prisma.AgentMessageUncheckedCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyUncheckedCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsUncheckedCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedOneWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
@@ -1775,8 +1657,6 @@ export type UserUpdateWithoutAgentRunsInput = {
   agentMessages?: Prisma.AgentMessageUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUpdateOneWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
@@ -1799,8 +1679,6 @@ export type UserUncheckedUpdateWithoutAgentRunsInput = {
   agentMessages?: Prisma.AgentMessageUncheckedUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUncheckedUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUncheckedUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateOneWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
@@ -1823,8 +1701,6 @@ export type UserCreateWithoutAgentMessagesInput = {
   agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenCreateNestedOneWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
@@ -1847,8 +1723,6 @@ export type UserUncheckedCreateWithoutAgentMessagesInput = {
   agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyUncheckedCreateNestedManyWithoutUserInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsUncheckedCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedOneWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
@@ -1887,8 +1761,6 @@ export type UserUpdateWithoutAgentMessagesInput = {
   agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUpdateOneWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
@@ -1911,8 +1783,6 @@ export type UserUncheckedUpdateWithoutAgentMessagesInput = {
   agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUncheckedUpdateManyWithoutUserNestedInput
   integrationAccounts?: Prisma.IntegrationAccountUncheckedUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUncheckedUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateOneWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
@@ -1935,8 +1805,6 @@ export type UserCreateWithoutIntegrationAccountsInput = {
   agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
   agentMessages?: Prisma.AgentMessageCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenCreateNestedOneWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
@@ -1959,8 +1827,6 @@ export type UserUncheckedCreateWithoutIntegrationAccountsInput = {
   agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
   agentMessages?: Prisma.AgentMessageUncheckedCreateNestedManyWithoutUserInput
   modelKeys?: Prisma.ModelKeyUncheckedCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsUncheckedCreateNestedOneWithoutUserInput
-  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedOneWithoutUserInput
   resetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
@@ -1999,8 +1865,6 @@ export type UserUpdateWithoutIntegrationAccountsInput = {
   agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
   agentMessages?: Prisma.AgentMessageUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUpdateOneWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
@@ -2023,232 +1887,6 @@ export type UserUncheckedUpdateWithoutIntegrationAccountsInput = {
   agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
   agentMessages?: Prisma.AgentMessageUncheckedUpdateManyWithoutUserNestedInput
   modelKeys?: Prisma.ModelKeyUncheckedUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUncheckedUpdateOneWithoutUserNestedInput
-  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
-  verificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateOneWithoutUserNestedInput
-  resetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
-  subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
-}
-
-export type UserCreateWithoutTimerSettingsInput = {
-  id?: string
-  email: string
-  name: string
-  passwordHash: string
-  emailVerified?: boolean
-  avatarUrl?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
-  appointments?: Prisma.AppointmentCreateNestedManyWithoutUserInput
-  diaryEntries?: Prisma.DiaryEntryCreateNestedManyWithoutUserInput
-  agents?: Prisma.AgentCreateNestedManyWithoutUserInput
-  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
-  agentMessages?: Prisma.AgentMessageCreateNestedManyWithoutUserInput
-  modelKeys?: Prisma.ModelKeyCreateNestedManyWithoutUserInput
-  integrationAccounts?: Prisma.IntegrationAccountCreateNestedManyWithoutUserInput
-  reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
-  verificationToken?: Prisma.EmailVerificationTokenCreateNestedOneWithoutUserInput
-  resetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
-  subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
-}
-
-export type UserUncheckedCreateWithoutTimerSettingsInput = {
-  id?: string
-  email: string
-  name: string
-  passwordHash: string
-  emailVerified?: boolean
-  avatarUrl?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
-  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutUserInput
-  diaryEntries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutUserInput
-  agents?: Prisma.AgentUncheckedCreateNestedManyWithoutUserInput
-  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
-  agentMessages?: Prisma.AgentMessageUncheckedCreateNestedManyWithoutUserInput
-  modelKeys?: Prisma.ModelKeyUncheckedCreateNestedManyWithoutUserInput
-  integrationAccounts?: Prisma.IntegrationAccountUncheckedCreateNestedManyWithoutUserInput
-  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
-  verificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedOneWithoutUserInput
-  resetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
-  subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
-}
-
-export type UserCreateOrConnectWithoutTimerSettingsInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutTimerSettingsInput, Prisma.UserUncheckedCreateWithoutTimerSettingsInput>
-}
-
-export type UserUpsertWithoutTimerSettingsInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutTimerSettingsInput, Prisma.UserUncheckedUpdateWithoutTimerSettingsInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutTimerSettingsInput, Prisma.UserUncheckedCreateWithoutTimerSettingsInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutTimerSettingsInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutTimerSettingsInput, Prisma.UserUncheckedUpdateWithoutTimerSettingsInput>
-}
-
-export type UserUpdateWithoutTimerSettingsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
-  appointments?: Prisma.AppointmentUpdateManyWithoutUserNestedInput
-  diaryEntries?: Prisma.DiaryEntryUpdateManyWithoutUserNestedInput
-  agents?: Prisma.AgentUpdateManyWithoutUserNestedInput
-  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
-  agentMessages?: Prisma.AgentMessageUpdateManyWithoutUserNestedInput
-  modelKeys?: Prisma.ModelKeyUpdateManyWithoutUserNestedInput
-  integrationAccounts?: Prisma.IntegrationAccountUpdateManyWithoutUserNestedInput
-  reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
-  verificationToken?: Prisma.EmailVerificationTokenUpdateOneWithoutUserNestedInput
-  resetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
-  subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
-}
-
-export type UserUncheckedUpdateWithoutTimerSettingsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
-  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutUserNestedInput
-  diaryEntries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutUserNestedInput
-  agents?: Prisma.AgentUncheckedUpdateManyWithoutUserNestedInput
-  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
-  agentMessages?: Prisma.AgentMessageUncheckedUpdateManyWithoutUserNestedInput
-  modelKeys?: Prisma.ModelKeyUncheckedUpdateManyWithoutUserNestedInput
-  integrationAccounts?: Prisma.IntegrationAccountUncheckedUpdateManyWithoutUserNestedInput
-  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
-  verificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateOneWithoutUserNestedInput
-  resetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
-  subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
-}
-
-export type UserCreateWithoutRemindersInput = {
-  id?: string
-  email: string
-  name: string
-  passwordHash: string
-  emailVerified?: boolean
-  avatarUrl?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
-  appointments?: Prisma.AppointmentCreateNestedManyWithoutUserInput
-  diaryEntries?: Prisma.DiaryEntryCreateNestedManyWithoutUserInput
-  agents?: Prisma.AgentCreateNestedManyWithoutUserInput
-  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutUserInput
-  agentMessages?: Prisma.AgentMessageCreateNestedManyWithoutUserInput
-  modelKeys?: Prisma.ModelKeyCreateNestedManyWithoutUserInput
-  integrationAccounts?: Prisma.IntegrationAccountCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsCreateNestedOneWithoutUserInput
-  verificationToken?: Prisma.EmailVerificationTokenCreateNestedOneWithoutUserInput
-  resetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
-  subscription?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
-}
-
-export type UserUncheckedCreateWithoutRemindersInput = {
-  id?: string
-  email: string
-  name: string
-  passwordHash: string
-  emailVerified?: boolean
-  avatarUrl?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
-  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutUserInput
-  diaryEntries?: Prisma.DiaryEntryUncheckedCreateNestedManyWithoutUserInput
-  agents?: Prisma.AgentUncheckedCreateNestedManyWithoutUserInput
-  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutUserInput
-  agentMessages?: Prisma.AgentMessageUncheckedCreateNestedManyWithoutUserInput
-  modelKeys?: Prisma.ModelKeyUncheckedCreateNestedManyWithoutUserInput
-  integrationAccounts?: Prisma.IntegrationAccountUncheckedCreateNestedManyWithoutUserInput
-  timerSettings?: Prisma.TimerSettingsUncheckedCreateNestedOneWithoutUserInput
-  verificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedOneWithoutUserInput
-  resetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
-  subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
-}
-
-export type UserCreateOrConnectWithoutRemindersInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutRemindersInput, Prisma.UserUncheckedCreateWithoutRemindersInput>
-}
-
-export type UserUpsertWithoutRemindersInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutRemindersInput, Prisma.UserUncheckedUpdateWithoutRemindersInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutRemindersInput, Prisma.UserUncheckedCreateWithoutRemindersInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutRemindersInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutRemindersInput, Prisma.UserUncheckedUpdateWithoutRemindersInput>
-}
-
-export type UserUpdateWithoutRemindersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
-  appointments?: Prisma.AppointmentUpdateManyWithoutUserNestedInput
-  diaryEntries?: Prisma.DiaryEntryUpdateManyWithoutUserNestedInput
-  agents?: Prisma.AgentUpdateManyWithoutUserNestedInput
-  agentRuns?: Prisma.AgentRunUpdateManyWithoutUserNestedInput
-  agentMessages?: Prisma.AgentMessageUpdateManyWithoutUserNestedInput
-  modelKeys?: Prisma.ModelKeyUpdateManyWithoutUserNestedInput
-  integrationAccounts?: Prisma.IntegrationAccountUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUpdateOneWithoutUserNestedInput
-  verificationToken?: Prisma.EmailVerificationTokenUpdateOneWithoutUserNestedInput
-  resetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
-  subscription?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
-}
-
-export type UserUncheckedUpdateWithoutRemindersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
-  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutUserNestedInput
-  diaryEntries?: Prisma.DiaryEntryUncheckedUpdateManyWithoutUserNestedInput
-  agents?: Prisma.AgentUncheckedUpdateManyWithoutUserNestedInput
-  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutUserNestedInput
-  agentMessages?: Prisma.AgentMessageUncheckedUpdateManyWithoutUserNestedInput
-  modelKeys?: Prisma.ModelKeyUncheckedUpdateManyWithoutUserNestedInput
-  integrationAccounts?: Prisma.IntegrationAccountUncheckedUpdateManyWithoutUserNestedInput
-  timerSettings?: Prisma.TimerSettingsUncheckedUpdateOneWithoutUserNestedInput
   verificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateOneWithoutUserNestedInput
   resetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
@@ -2269,7 +1907,6 @@ export type UserCountOutputType = {
   agentMessages: number
   modelKeys: number
   integrationAccounts: number
-  reminders: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2282,7 +1919,6 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   agentMessages?: boolean | UserCountOutputTypeCountAgentMessagesArgs
   modelKeys?: boolean | UserCountOutputTypeCountModelKeysArgs
   integrationAccounts?: boolean | UserCountOutputTypeCountIntegrationAccountsArgs
-  reminders?: boolean | UserCountOutputTypeCountRemindersArgs
 }
 
 /**
@@ -2358,13 +1994,6 @@ export type UserCountOutputTypeCountIntegrationAccountsArgs<ExtArgs extends runt
   where?: Prisma.IntegrationAccountWhereInput
 }
 
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountRemindersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ReminderWhereInput
-}
-
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2384,8 +2013,6 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   agentMessages?: boolean | Prisma.User$agentMessagesArgs<ExtArgs>
   modelKeys?: boolean | Prisma.User$modelKeysArgs<ExtArgs>
   integrationAccounts?: boolean | Prisma.User$integrationAccountsArgs<ExtArgs>
-  timerSettings?: boolean | Prisma.User$timerSettingsArgs<ExtArgs>
-  reminders?: boolean | Prisma.User$remindersArgs<ExtArgs>
   verificationToken?: boolean | Prisma.User$verificationTokenArgs<ExtArgs>
   resetToken?: boolean | Prisma.User$resetTokenArgs<ExtArgs>
   subscription?: boolean | Prisma.User$subscriptionArgs<ExtArgs>
@@ -2436,8 +2063,6 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   agentMessages?: boolean | Prisma.User$agentMessagesArgs<ExtArgs>
   modelKeys?: boolean | Prisma.User$modelKeysArgs<ExtArgs>
   integrationAccounts?: boolean | Prisma.User$integrationAccountsArgs<ExtArgs>
-  timerSettings?: boolean | Prisma.User$timerSettingsArgs<ExtArgs>
-  reminders?: boolean | Prisma.User$remindersArgs<ExtArgs>
   verificationToken?: boolean | Prisma.User$verificationTokenArgs<ExtArgs>
   resetToken?: boolean | Prisma.User$resetTokenArgs<ExtArgs>
   subscription?: boolean | Prisma.User$subscriptionArgs<ExtArgs>
@@ -2458,8 +2083,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     agentMessages: Prisma.$AgentMessagePayload<ExtArgs>[]
     modelKeys: Prisma.$ModelKeyPayload<ExtArgs>[]
     integrationAccounts: Prisma.$IntegrationAccountPayload<ExtArgs>[]
-    timerSettings: Prisma.$TimerSettingsPayload<ExtArgs> | null
-    reminders: Prisma.$ReminderPayload<ExtArgs>[]
     verificationToken: Prisma.$EmailVerificationTokenPayload<ExtArgs> | null
     resetToken: Prisma.$PasswordResetTokenPayload<ExtArgs> | null
     subscription: Prisma.$SubscriptionPayload<ExtArgs> | null
@@ -2876,8 +2499,6 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   agentMessages<T extends Prisma.User$agentMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$agentMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AgentMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   modelKeys<T extends Prisma.User$modelKeysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$modelKeysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ModelKeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   integrationAccounts<T extends Prisma.User$integrationAccountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$integrationAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IntegrationAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  timerSettings<T extends Prisma.User$timerSettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$timerSettingsArgs<ExtArgs>>): Prisma.Prisma__TimerSettingsClient<runtime.Types.Result.GetResult<Prisma.$TimerSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  reminders<T extends Prisma.User$remindersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$remindersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReminderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   verificationToken<T extends Prisma.User$verificationTokenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$verificationTokenArgs<ExtArgs>>): Prisma.Prisma__EmailVerificationTokenClient<runtime.Types.Result.GetResult<Prisma.$EmailVerificationTokenPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   resetToken<T extends Prisma.User$resetTokenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$resetTokenArgs<ExtArgs>>): Prisma.Prisma__PasswordResetTokenClient<runtime.Types.Result.GetResult<Prisma.$PasswordResetTokenPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   subscription<T extends Prisma.User$subscriptionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$subscriptionArgs<ExtArgs>>): Prisma.Prisma__SubscriptionClient<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -3524,49 +3145,6 @@ export type User$integrationAccountsArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.IntegrationAccountScalarFieldEnum | Prisma.IntegrationAccountScalarFieldEnum[]
-}
-
-/**
- * User.timerSettings
- */
-export type User$timerSettingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the TimerSettings
-   */
-  select?: Prisma.TimerSettingsSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the TimerSettings
-   */
-  omit?: Prisma.TimerSettingsOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.TimerSettingsInclude<ExtArgs> | null
-  where?: Prisma.TimerSettingsWhereInput
-}
-
-/**
- * User.reminders
- */
-export type User$remindersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Reminder
-   */
-  select?: Prisma.ReminderSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Reminder
-   */
-  omit?: Prisma.ReminderOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ReminderInclude<ExtArgs> | null
-  where?: Prisma.ReminderWhereInput
-  orderBy?: Prisma.ReminderOrderByWithRelationInput | Prisma.ReminderOrderByWithRelationInput[]
-  cursor?: Prisma.ReminderWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ReminderScalarFieldEnum | Prisma.ReminderScalarFieldEnum[]
 }
 
 /**

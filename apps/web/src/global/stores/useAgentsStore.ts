@@ -70,7 +70,6 @@ export type AgentTemplate = {
   defaultSources: string[]
   defaultTools: string[]
   defaultOutput: OutputType[]
-  configSchema?: Record<string, unknown> | null
   sortOrder: number
 }
 
@@ -140,7 +139,6 @@ const toTemplate = (dto: AgentTemplateDto): AgentTemplate => ({
   defaultSources: dto.defaultSources,
   defaultTools: dto.defaultTools,
   defaultOutput: dto.defaultOutput,
-  configSchema: dto.configSchema,
   sortOrder: dto.sortOrder,
 })
 

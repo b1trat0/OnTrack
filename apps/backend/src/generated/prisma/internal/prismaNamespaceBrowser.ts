@@ -66,9 +66,7 @@ export const ModelName = {
   AgentTool: 'AgentTool',
   AgentRun: 'AgentRun',
   AgentMessage: 'AgentMessage',
-  IntegrationAccount: 'IntegrationAccount',
-  TimerSettings: 'TimerSettings',
-  Reminder: 'Reminder'
+  IntegrationAccount: 'IntegrationAccount'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -247,7 +245,6 @@ export const AgentTemplateScalarFieldEnum = {
   defaultSources: 'defaultSources',
   defaultTools: 'defaultTools',
   defaultOutput: 'defaultOutput',
-  configSchema: 'configSchema',
   sortOrder: 'sortOrder',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -290,7 +287,6 @@ export const AgentRunScalarFieldEnum = {
   lockKey: 'lockKey',
   inputSnap: 'inputSnap',
   outputSnap: 'outputSnap',
-  toolCalls: 'toolCalls',
   tokensUsed: 'tokensUsed',
   error: 'error',
   startedAt: 'startedAt',
@@ -326,30 +322,6 @@ export const IntegrationAccountScalarFieldEnum = {
 } as const
 
 export type IntegrationAccountScalarFieldEnum = (typeof IntegrationAccountScalarFieldEnum)[keyof typeof IntegrationAccountScalarFieldEnum]
-
-
-export const TimerSettingsScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  presets: 'presets',
-  soundOn: 'soundOn',
-  notificationsOn: 'notificationsOn'
-} as const
-
-export type TimerSettingsScalarFieldEnum = (typeof TimerSettingsScalarFieldEnum)[keyof typeof TimerSettingsScalarFieldEnum]
-
-
-export const ReminderScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  kind: 'kind',
-  message: 'message',
-  level: 'level',
-  createdAt: 'createdAt',
-  lastEscalatedAt: 'lastEscalatedAt'
-} as const
-
-export type ReminderScalarFieldEnum = (typeof ReminderScalarFieldEnum)[keyof typeof ReminderScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -77,7 +77,6 @@ export type AgentTemplateCountAggregateOutputType = {
   defaultSources: number
   defaultTools: number
   defaultOutput: number
-  configSchema: number
   sortOrder: number
   createdAt: number
   updatedAt: number
@@ -136,7 +135,6 @@ export type AgentTemplateCountAggregateInputType = {
   defaultSources?: true
   defaultTools?: true
   defaultOutput?: true
-  configSchema?: true
   sortOrder?: true
   createdAt?: true
   updatedAt?: true
@@ -242,7 +240,6 @@ export type AgentTemplateGroupByOutputType = {
   defaultSources: string[]
   defaultTools: string[]
   defaultOutput: $Enums.AgentOutputType[]
-  configSchema: runtime.JsonValue | null
   sortOrder: number
   createdAt: Date
   updatedAt: Date
@@ -284,7 +281,6 @@ export type AgentTemplateWhereInput = {
   defaultSources?: Prisma.StringNullableListFilter<"AgentTemplate">
   defaultTools?: Prisma.StringNullableListFilter<"AgentTemplate">
   defaultOutput?: Prisma.EnumAgentOutputTypeNullableListFilter<"AgentTemplate">
-  configSchema?: Prisma.JsonNullableFilter<"AgentTemplate">
   sortOrder?: Prisma.IntFilter<"AgentTemplate"> | number
   createdAt?: Prisma.DateTimeFilter<"AgentTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AgentTemplate"> | Date | string
@@ -304,7 +300,6 @@ export type AgentTemplateOrderByWithRelationInput = {
   defaultSources?: Prisma.SortOrder
   defaultTools?: Prisma.SortOrder
   defaultOutput?: Prisma.SortOrder
-  configSchema?: Prisma.SortOrderInput | Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -327,7 +322,6 @@ export type AgentTemplateWhereUniqueInput = Prisma.AtLeast<{
   defaultSources?: Prisma.StringNullableListFilter<"AgentTemplate">
   defaultTools?: Prisma.StringNullableListFilter<"AgentTemplate">
   defaultOutput?: Prisma.EnumAgentOutputTypeNullableListFilter<"AgentTemplate">
-  configSchema?: Prisma.JsonNullableFilter<"AgentTemplate">
   sortOrder?: Prisma.IntFilter<"AgentTemplate"> | number
   createdAt?: Prisma.DateTimeFilter<"AgentTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AgentTemplate"> | Date | string
@@ -347,7 +341,6 @@ export type AgentTemplateOrderByWithAggregationInput = {
   defaultSources?: Prisma.SortOrder
   defaultTools?: Prisma.SortOrder
   defaultOutput?: Prisma.SortOrder
-  configSchema?: Prisma.SortOrderInput | Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -374,7 +367,6 @@ export type AgentTemplateScalarWhereWithAggregatesInput = {
   defaultSources?: Prisma.StringNullableListFilter<"AgentTemplate">
   defaultTools?: Prisma.StringNullableListFilter<"AgentTemplate">
   defaultOutput?: Prisma.EnumAgentOutputTypeNullableListFilter<"AgentTemplate">
-  configSchema?: Prisma.JsonNullableWithAggregatesFilter<"AgentTemplate">
   sortOrder?: Prisma.IntWithAggregatesFilter<"AgentTemplate"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AgentTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"AgentTemplate"> | Date | string
@@ -393,7 +385,6 @@ export type AgentTemplateCreateInput = {
   defaultSources?: Prisma.AgentTemplateCreatedefaultSourcesInput | string[]
   defaultTools?: Prisma.AgentTemplateCreatedefaultToolsInput | string[]
   defaultOutput?: Prisma.AgentTemplateCreatedefaultOutputInput | $Enums.AgentOutputType[]
-  configSchema?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -413,7 +404,6 @@ export type AgentTemplateUncheckedCreateInput = {
   defaultSources?: Prisma.AgentTemplateCreatedefaultSourcesInput | string[]
   defaultTools?: Prisma.AgentTemplateCreatedefaultToolsInput | string[]
   defaultOutput?: Prisma.AgentTemplateCreatedefaultOutputInput | $Enums.AgentOutputType[]
-  configSchema?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -433,7 +423,6 @@ export type AgentTemplateUpdateInput = {
   defaultSources?: Prisma.AgentTemplateUpdatedefaultSourcesInput | string[]
   defaultTools?: Prisma.AgentTemplateUpdatedefaultToolsInput | string[]
   defaultOutput?: Prisma.AgentTemplateUpdatedefaultOutputInput | $Enums.AgentOutputType[]
-  configSchema?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -453,7 +442,6 @@ export type AgentTemplateUncheckedUpdateInput = {
   defaultSources?: Prisma.AgentTemplateUpdatedefaultSourcesInput | string[]
   defaultTools?: Prisma.AgentTemplateUpdatedefaultToolsInput | string[]
   defaultOutput?: Prisma.AgentTemplateUpdatedefaultOutputInput | $Enums.AgentOutputType[]
-  configSchema?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -473,7 +461,6 @@ export type AgentTemplateCreateManyInput = {
   defaultSources?: Prisma.AgentTemplateCreatedefaultSourcesInput | string[]
   defaultTools?: Prisma.AgentTemplateCreatedefaultToolsInput | string[]
   defaultOutput?: Prisma.AgentTemplateCreatedefaultOutputInput | $Enums.AgentOutputType[]
-  configSchema?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -492,7 +479,6 @@ export type AgentTemplateUpdateManyMutationInput = {
   defaultSources?: Prisma.AgentTemplateUpdatedefaultSourcesInput | string[]
   defaultTools?: Prisma.AgentTemplateUpdatedefaultToolsInput | string[]
   defaultOutput?: Prisma.AgentTemplateUpdatedefaultOutputInput | $Enums.AgentOutputType[]
-  configSchema?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -511,7 +497,6 @@ export type AgentTemplateUncheckedUpdateManyInput = {
   defaultSources?: Prisma.AgentTemplateUpdatedefaultSourcesInput | string[]
   defaultTools?: Prisma.AgentTemplateUpdatedefaultToolsInput | string[]
   defaultOutput?: Prisma.AgentTemplateUpdatedefaultOutputInput | $Enums.AgentOutputType[]
-  configSchema?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -535,7 +520,6 @@ export type AgentTemplateCountOrderByAggregateInput = {
   defaultSources?: Prisma.SortOrder
   defaultTools?: Prisma.SortOrder
   defaultOutput?: Prisma.SortOrder
-  configSchema?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -635,7 +619,6 @@ export type AgentTemplateCreateWithoutAgentsInput = {
   defaultSources?: Prisma.AgentTemplateCreatedefaultSourcesInput | string[]
   defaultTools?: Prisma.AgentTemplateCreatedefaultToolsInput | string[]
   defaultOutput?: Prisma.AgentTemplateCreatedefaultOutputInput | $Enums.AgentOutputType[]
-  configSchema?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -654,7 +637,6 @@ export type AgentTemplateUncheckedCreateWithoutAgentsInput = {
   defaultSources?: Prisma.AgentTemplateCreatedefaultSourcesInput | string[]
   defaultTools?: Prisma.AgentTemplateCreatedefaultToolsInput | string[]
   defaultOutput?: Prisma.AgentTemplateCreatedefaultOutputInput | $Enums.AgentOutputType[]
-  configSchema?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -689,7 +671,6 @@ export type AgentTemplateUpdateWithoutAgentsInput = {
   defaultSources?: Prisma.AgentTemplateUpdatedefaultSourcesInput | string[]
   defaultTools?: Prisma.AgentTemplateUpdatedefaultToolsInput | string[]
   defaultOutput?: Prisma.AgentTemplateUpdatedefaultOutputInput | $Enums.AgentOutputType[]
-  configSchema?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -708,7 +689,6 @@ export type AgentTemplateUncheckedUpdateWithoutAgentsInput = {
   defaultSources?: Prisma.AgentTemplateUpdatedefaultSourcesInput | string[]
   defaultTools?: Prisma.AgentTemplateUpdatedefaultToolsInput | string[]
   defaultOutput?: Prisma.AgentTemplateUpdatedefaultOutputInput | $Enums.AgentOutputType[]
-  configSchema?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -758,7 +738,6 @@ export type AgentTemplateSelect<ExtArgs extends runtime.Types.Extensions.Interna
   defaultSources?: boolean
   defaultTools?: boolean
   defaultOutput?: boolean
-  configSchema?: boolean
   sortOrder?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -779,7 +758,6 @@ export type AgentTemplateSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   defaultSources?: boolean
   defaultTools?: boolean
   defaultOutput?: boolean
-  configSchema?: boolean
   sortOrder?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -798,7 +776,6 @@ export type AgentTemplateSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   defaultSources?: boolean
   defaultTools?: boolean
   defaultOutput?: boolean
-  configSchema?: boolean
   sortOrder?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -817,13 +794,12 @@ export type AgentTemplateSelectScalar = {
   defaultSources?: boolean
   defaultTools?: boolean
   defaultOutput?: boolean
-  configSchema?: boolean
   sortOrder?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AgentTemplateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "name" | "description" | "category" | "icon" | "requiresOAuth" | "defaultRole" | "defaultPrompt" | "defaultSources" | "defaultTools" | "defaultOutput" | "configSchema" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["agentTemplate"]>
+export type AgentTemplateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "name" | "description" | "category" | "icon" | "requiresOAuth" | "defaultRole" | "defaultPrompt" | "defaultSources" | "defaultTools" | "defaultOutput" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["agentTemplate"]>
 export type AgentTemplateInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   agents?: boolean | Prisma.AgentTemplate$agentsArgs<ExtArgs>
   _count?: boolean | Prisma.AgentTemplateCountOutputTypeDefaultArgs<ExtArgs>
@@ -849,7 +825,6 @@ export type $AgentTemplatePayload<ExtArgs extends runtime.Types.Extensions.Inter
     defaultSources: string[]
     defaultTools: string[]
     defaultOutput: $Enums.AgentOutputType[]
-    configSchema: runtime.JsonValue | null
     sortOrder: number
     createdAt: Date
     updatedAt: Date
@@ -1289,7 +1264,6 @@ export interface AgentTemplateFieldRefs {
   readonly defaultSources: Prisma.FieldRef<"AgentTemplate", 'String[]'>
   readonly defaultTools: Prisma.FieldRef<"AgentTemplate", 'String[]'>
   readonly defaultOutput: Prisma.FieldRef<"AgentTemplate", 'AgentOutputType[]'>
-  readonly configSchema: Prisma.FieldRef<"AgentTemplate", 'Json'>
   readonly sortOrder: Prisma.FieldRef<"AgentTemplate", 'Int'>
   readonly createdAt: Prisma.FieldRef<"AgentTemplate", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"AgentTemplate", 'DateTime'>

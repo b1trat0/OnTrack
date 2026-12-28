@@ -27,8 +27,6 @@ model User {
   agentMessages     AgentMessage[]
   modelKeys         ModelKey[]
   integrationAccounts IntegrationAccount[]
-  timerSettings     TimerSettings?
-  reminders         Reminder[]
   verificationToken EmailVerificationToken?
   resetToken        PasswordResetToken?
   subscription      Subscription?
@@ -216,7 +214,6 @@ model AgentTemplate {
   defaultSources String[]         @default([])
   defaultTools   String[]         @default([])
   defaultOutput  AgentOutputType[] @default([message])
-  configSchema   Json?
   sortOrder      Int              @default(0)
   createdAt      DateTime         @default(now())
   updatedAt      DateTime         @updatedAt
@@ -265,7 +262,6 @@ model AgentRun {
   lockKey    String?   @unique
   inputSnap  String?
   outputSnap String?
-  toolCalls  String?
   tokensUsed Int       @default(0)
   error      String?
   startedAt  DateTime  @default(now())
@@ -303,24 +299,3 @@ model IntegrationAccount {
   @@unique([userId, provider, email])
 }
 
-model TimerSettings {
-  id              String   @id @default(cuid())
-  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  userId          String   @unique
-  presets         Int[]    @default([10, 15, 25, 45])
-  soundOn         Boolean  @default(true)
-  notificationsOn Boolean  @default(false)
-}
-
-model Reminder {
-  id              String   @id @default(cuid())
-  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  userId          String
-  kind            String   @default("focus")
-  message         String
-  level           Int      @default(1)
-  createdAt       DateTime @default(now())
-  lastEscalatedAt DateTime @default(now())
-
-  @@index([userId])
-}

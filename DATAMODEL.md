@@ -31,8 +31,8 @@ this file in sync (see the rule in `AGENTS.md`).
 | `ontrack-agents`                    | `Agent` + templates    | `Agent`,`AgentTemplate` | **Yes (live)**     |
 | `ontrack-model-keys`                | `ModelKey`             | `ModelKey`     | **Yes (live)**              |
 | `ontrack-agent-messages`            | `AgentMessage` (inbox) | `AgentMessage` | **Yes (live)**              |
-| `ontrack-timer`                     | timer settings         | `TimerSettings`| Planned (schema exists; prefs only) |
-| `ontrack-timer`                     | reminders              | `Reminder`     | Planned                    |
+| `ontrack-timer`                     | timer settings         | —               | **No** (device prefs) |
+| `ontrack-timer`                     | reminders              | —               | **No** (local)        |
 | `ontrack-timer`                     | live session state     | —              | **No** (ephemeral)          |
 | `ontrack-dashboard`                 | widget config          | —              | **No** (device-local)       |
 | `ontrack-theme`                     | theme id               | —              | **No** (device-local)       |
@@ -209,11 +209,11 @@ of the same agent would not.
 | Entity        | Source fields (JSON, camelCase)                                                                                              | Notes |
 | ------------- | --------------------------------------------------------------------------------------------------------------------------- | ----- |
 | `Agent`       | `id, name, role, icon, color, description, preferences[], templateId?, sources[], output[], prompt?, draftOnly, modelKeyId?, maxTokens, lastRunAt?, runCount, createdAt, updatedAt, tools?[]` | **there is no `enabled` flag and no scheduling fields** — with no cron trigger and no `scheduled()` handler an agent could never run itself, so the toggle could only ever have meant "you cannot press Run" (dropped in `20261001120000_drop_agent_enabled`), and `triggerType`/`schedule`/`timezone`/`nextRunAt` only described a scheduler that was never built (dropped in `20261001130000_drop_dead_scheduler_fields`); **`output` is a SET of destinations** (`message\|note\|calendar`, non-empty), so one run writes to every selected surface — see "Output destinations" below; **`description` is a Markdown doc and is what the runner sends to the LLM as system instructions** (replaces `prompt`, retained for legacy only); **`preferences` are optional guidance tags** (e.g. “Simple terms”, “To the point”) injected into the system prompt as reply guidance; creating from a template copies `defaultRole` and seeds `defaultPrompt` into the editable `description` + `AgentTool` rows |
-| `AgentTemplate` | `id, slug, name, description, category, icon, requiresOAuth?, defaultRole, defaultPrompt, defaultSources[], defaultTools[], defaultOutput, configSchema?, sortOrder` | 3 seeded: `email-summarizer`, `job-tracker`, `news-provider` (upserted on first `/api/templates` hit) |
+| `AgentTemplate` | `id, slug, name, description, category, icon, requiresOAuth?, defaultRole, defaultPrompt, defaultSources[], defaultTools[], defaultOutput, sortOrder` | 3 seeded: `email-summarizer`, `job-tracker`, `news-provider` (upserted on first `/api/templates` hit) |
 | `AgentTool`    | `id, agentId, toolName, enabled, config?`                                                                                   | per-agent tool row; `toolName` ∈ registry (`email_read`, `news_read`) |
 | `ModelKey`     | `id, provider, label, defaultModel, baseUrl?, createdAt`                                                                    | **`apiKeyEnc` never leaves the server** (AES-256-GCM, `MODEL_KEY_ENCRYPTION_KEY`); POST live-validates against **that key's own provider** (free endpoint) and stores the resolved `baseUrl` |
 | `AgentMessage` | `id, agentId, title, body (markdown), read, createdAt`                                                                      | inbox; delivery target of every run whose `output` includes `message` |
-| `AgentRun`     | via `GET /api/agents/:id/runs` → `AgentRunDto { runId, status, message?, sideEffects?, tokensUsed, durationMs, error?, startedAt }` | audit log; `message` is the flat `outputSnap` string here, **not** the output record — snapshots/`toolCalls` stored on the row but not returned by the list |
+| `AgentRun`     | via `GET /api/agents/:id/runs` → `AgentRunDto { runId, status, message?, sideEffects?, tokensUsed, durationMs, error?, startedAt }` | audit log; `message` is the flat `outputSnap` string here, **not** the output record — snapshots stored on the row but not returned by the list |
 | `IntegrationAccount` | `id, provider ("gmail"), email?, scope[], tokenEnc, tokenExpiry?`                                                       | tokens AES-256-GCM (`INTEGRATION_ENCRYPTION_KEY`), `gmail.readonly` scope |
 
 **Security model:** `email_read` requires a connected Gmail `IntegrationAccount`
@@ -267,8 +267,6 @@ model User {
   appointments      Appointment[]
   diaryEntries      DiaryEntry[]
   agents            Agent[]
-  timerSettings     TimerSettings?
-  reminders         Reminder[]
   verificationToken EmailVerificationToken?
   resetToken        PasswordResetToken?
 }
@@ -402,7 +400,6 @@ model AgentTemplate {
   defaultSources String[]         @default([])
   defaultTools   String[]         @default([])
   defaultOutput  AgentOutputType[] @default([message])
-  configSchema   Json?
   sortOrder      Int              @default(0)
   createdAt      DateTime         @default(now())
   updatedAt      DateTime         @updatedAt
@@ -441,7 +438,6 @@ model AgentRun {
   lockKey    String?  @unique // agentId while running; null when finished
   inputSnap  String?
   outputSnap String?
-  toolCalls  String?
   tokensUsed Int      @default(0)
   error      String?
   startedAt  DateTime @default(now())
@@ -473,24 +469,6 @@ model IntegrationAccount {
   @@unique([userId, provider, email])
 }
 
-model TimerSettings {
-  id              String   @id @default(cuid())
-  userId          String   @unique
-  presets         Int[]    @default([10, 15, 25, 45])
-  soundOn         Boolean  @default(true)
-  notificationsOn Boolean  @default(false)
-}
-
-model Reminder {
-  id              String   @id @default(cuid())
-  userId          String
-  kind            String   @default("focus") // 'focus' | 'break'
-  message         String
-  level           Int      @default(1) // 1 | 2 | 3
-  createdAt       DateTime @default(now())
-  lastEscalatedAt DateTime @default(now())
-  @@index([userId])
-}
 ```
 
 Verification, reset, and refresh tokens are stored as **SHA-256 digests**; only the raw token

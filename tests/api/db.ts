@@ -18,8 +18,6 @@ const TABLES = [
   'Task',
   'Appointment',
   'DiaryEntry',
-  'TimerSettings',
-  'Reminder',
   'EmailVerificationToken',
   'PasswordResetToken',
   'Session',
