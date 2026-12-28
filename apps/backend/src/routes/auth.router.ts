@@ -17,7 +17,7 @@ authRouter.use('/me', authVerify)
 authRouter.get('/me', ctrl.handleMe)
 authRouter.patch('/me', ctrl.handleUpdateProfile)
 authRouter.delete('/me', authRateLimit, ctrl.handleDeleteAccount)
-authRouter.patch('/password', ctrl.handleChangePassword)
+authRouter.patch('/password', authVerify, authRateLimit, ctrl.handleChangePassword)
 authRouter.get('/export', authVerify, ctrl.handleExportAccount)
 authRouter.post('/signout', authVerify, ctrl.handleSignout)
 
