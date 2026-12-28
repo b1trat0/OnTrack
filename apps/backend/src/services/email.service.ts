@@ -50,10 +50,14 @@ const layout = (title: string, content: string) => `
 const buttonStyles =
   'display:inline-block;background:#ff5c39;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:10px;font-weight:bold;margin:12px 0'
 
+/** Names are user input; without this a "name" could inject links into our mail. */
+const escapeHtml = (value: string) =>
+  value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`)
+
 export function verificationEmailHtml(name: string, link: string): string {
   return layout(
     'Verify your email',
-    `<p>Hi ${name},</p>
+    `<p>Hi ${escapeHtml(name)},</p>
      <p>Welcome to OnTrack. Confirm your email to start using your account:</p>
      <p align="center"><a href="${link}" style="${buttonStyles}">Verify email</a></p>
      <p>This link expires in 24 hours. If you didn't create an account, you can ignore this email.</p>`
@@ -63,7 +67,7 @@ export function verificationEmailHtml(name: string, link: string): string {
 export function passwordResetEmailHtml(name: string, link: string): string {
   return layout(
     'Reset your password',
-    `<p>Hi ${name},</p>
+    `<p>Hi ${escapeHtml(name)},</p>
      <p>You asked to reset your password. Click below to choose a new one:</p>
      <p align="center"><a href="${link}" style="${buttonStyles}">Reset password</a></p>
      <p>This link expires in 1 hour. If you didn't request this, you can safely ignore this email.</p>`
