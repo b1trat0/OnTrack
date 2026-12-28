@@ -19,15 +19,13 @@ async function findOwnedTask(db: Db, userId: string, taskId: string) {
 // Rewrites 0..n-1 positions across the whole column. Shifts everything up by a large
 // offset first to avoid transient unique (userId, status, position) conflicts.
 async function repositionColumn(db: Db, userId: string, status: TaskStatus, orderedIds: string[]): Promise<void> {
-  const existing = await db.task.findMany({ where: { userId, status } })
-  await Promise.all(
-    existing.map((task) =>
-      db.task.update({ where: { id: task.id }, data: { position: task.position + POSITION_OFFSET } })
-    )
-  )
-  await Promise.all(
-    orderedIds.map((id, index) => db.task.update({ where: { id }, data: { position: index } }))
-  )
+  await db.$executeRaw`
+    UPDATE "Task" SET "position" = "position" + ${POSITION_OFFSET}
+    WHERE "userId" = ${userId} AND "status" = ${status}::"TaskStatus"`
+  await db.$executeRaw`
+    UPDATE "Task" SET "position" = ordered.place - 1
+    FROM unnest(${orderedIds}::text[]) WITH ORDINALITY AS ordered(id, place)
+    WHERE "Task"."id" = ordered.id AND "Task"."userId" = ${userId}`
 }
 
 export async function listTasks(db: Db, userId: string, status?: TaskStatus) {
