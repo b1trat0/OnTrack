@@ -70,7 +70,8 @@ Front source: `apps/web/src/global/stores/useUserStore.ts` — `AppUser` (define
 | `createdAt`      | datetime             | ISO on the wire                                |
 
 Server-side only (never returned): `passwordHash` (bcrypt, 12 rounds),
-`refreshTokenDigest` (SHA-256 of the refresh token) + `refreshTokenExpiresAt`.
+One `Session` row per device: `tokenDigest` (SHA-256 of the refresh token) + `expiresAt`.
+Sign-out removes this device's row; password change or reset removes them all.
 Verification/reset links are single-use tokens stored hashed... see schema §3.
 
 ### Task (Notes / kanban)
@@ -258,8 +259,7 @@ model User {
   name                  String
   passwordHash          String
   emailVerified         Boolean   @default(false)
-  refreshTokenDigest    String?   @unique
-  refreshTokenExpiresAt DateTime?
+  sessions              Session[] // { id, userId, tokenDigest @unique, expiresAt, createdAt }
 
   createdAt updatedAt /* standard */
 

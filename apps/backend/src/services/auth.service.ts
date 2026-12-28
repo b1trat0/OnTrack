@@ -93,9 +93,13 @@ async function issueSession(db: PrismaClient, user: UserWithTokens, jwtSecret: s
   const accessToken = await signAccessToken(user.id, jwtSecret)
   const refreshToken = randomToken()
   const refreshTokenDigest = await digestToken(refreshToken)
-  await db.user.update({
-    where: { id: user.id },
-    data: { refreshTokenDigest, refreshTokenExpiresAt: new Date(Date.now() + REFRESH_TOKEN_TTL_MS) },
+  await db.session.deleteMany({ where: { userId: user.id, expiresAt: { lt: new Date() } } })
+  await db.session.create({
+    data: {
+      userId: user.id,
+      tokenDigest: refreshTokenDigest,
+      expiresAt: new Date(Date.now() + REFRESH_TOKEN_TTL_MS),
+    },
   })
   return {
     user: toSafeUser(user),
@@ -187,18 +191,28 @@ export async function refresh(
     throw new AppError('UNAUTHORIZED', 'Missing refresh token.', 401)
   }
   const digest = await digestToken(input.refreshToken)
-  const user = await db.user.findUnique({ where: { refreshTokenDigest: digest } })
-  if (!user || !user.refreshTokenExpiresAt || user.refreshTokenExpiresAt.getTime() < Date.now()) {
+  const session = await db.session.findUnique({
+    where: { tokenDigest: digest },
+    include: { user: true },
+  })
+  // Deleting the row spends the token, so only one of two parallel calls wins.
+  const spent = await db.session.deleteMany({
+    where: { tokenDigest: digest, expiresAt: { gte: new Date() } },
+  })
+  if (!session || spent.count === 0) {
     throw new AppError('UNAUTHORIZED', 'Invalid or expired refresh token.', 401)
   }
-  return issueSession(db, user, input.jwtSecret)
+  return issueSession(db, session.user, input.jwtSecret)
 }
 
-export async function signout(db: PrismaClient, userId: string): Promise<void> {
-  await db.user.update({
-    where: { id: userId },
-    data: { refreshTokenDigest: null, refreshTokenExpiresAt: null },
-  })
+/** Signs out this device. Without a refresh token, signs out every device. */
+export async function signout(
+  db: PrismaClient,
+  userId: string,
+  refreshToken?: string
+): Promise<void> {
+  const tokenDigest = refreshToken ? await digestToken(refreshToken) : undefined
+  await db.session.deleteMany({ where: { userId, tokenDigest } })
 }
 
 export async function me(db: PrismaClient, userId: string): Promise<SafeUser> {
@@ -229,10 +243,10 @@ export async function changePassword(
   const valid = await compare(input.currentPassword, user.passwordHash)
   if (!valid) throw new AppError('INVALID_PASSWORD', 'Current password is incorrect.', 400)
   const passwordHash = await hash(input.newPassword, PASSWORD_ROUNDS)
-  await db.user.update({
-    where: { id: userId },
-    data: { passwordHash, refreshTokenDigest: null, refreshTokenExpiresAt: null },
-  })
+  await db.$transaction([
+    db.user.update({ where: { id: userId }, data: { passwordHash } }),
+    db.session.deleteMany({ where: { userId } }),
+  ])
 }
 
 /** Full user-owned dataset for a JSON export. Secrets and key ciphertext are excluded. */
@@ -342,10 +356,8 @@ export async function resetPassword(
   }
   const passwordHash = await hash(input.newPassword, PASSWORD_ROUNDS)
   await db.$transaction([
-    db.user.update({
-      where: { id: record.userId },
-      data: { passwordHash, refreshTokenDigest: null, refreshTokenExpiresAt: null },
-    }),
+    db.user.update({ where: { id: record.userId }, data: { passwordHash } }),
+    db.session.deleteMany({ where: { userId: record.userId } }),
     db.passwordResetToken.delete({ where: { id: record.id } }),
   ])
 }

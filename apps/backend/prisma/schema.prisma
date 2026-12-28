@@ -15,8 +15,7 @@ model User {
   passwordHash           String
   emailVerified          Boolean   @default(false)
   avatarUrl              String?
-  refreshTokenDigest     String?   @unique
-  refreshTokenExpiresAt  DateTime?
+  sessions               Session[]
   createdAt              DateTime  @default(now())
   updatedAt              DateTime  @updatedAt
 
@@ -33,6 +32,18 @@ model User {
   verificationToken EmailVerificationToken?
   resetToken        PasswordResetToken?
   subscription      Subscription?
+}
+
+/// One signed-in device. The row is replaced each time its token is used.
+model Session {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenDigest String   @unique
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+
+  @@index([userId])
 }
 
 model Subscription {

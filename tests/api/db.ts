@@ -22,6 +22,7 @@ const TABLES = [
   'Reminder',
   'EmailVerificationToken',
   'PasswordResetToken',
+  'Session',
   'User',
 ]
 

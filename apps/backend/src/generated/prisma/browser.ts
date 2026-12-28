@@ -23,6 +23,11 @@ export * from './enums';
  */
 export type User = Prisma.UserModel
 /**
+ * Model Session
+ * One signed-in device. The row is replaced each time its token is used.
+ */
+export type Session = Prisma.SessionModel
+/**
  * Model Subscription
  * 
  */

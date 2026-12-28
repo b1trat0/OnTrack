@@ -89,7 +89,9 @@ export const handleRefresh = (c: Context) =>
 export const handleSignout = (c: Context) =>
   handle(c, async () => {
     const db = prismaClient(c.env)
-    await authService.signout(db, c.get('userId'))
+    const body = await c.req.json().catch(() => null)
+    const token = typeof body?.refreshToken === 'string' ? body.refreshToken : undefined
+    await authService.signout(db, c.get('userId'), token)
   })
 
 export const handleMe = (c: Context) =>
