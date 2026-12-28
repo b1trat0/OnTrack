@@ -6,6 +6,7 @@ import { handle, validateBody, validateQuery } from '../lib/validate'
 import * as agentsService from '../services/agents.service'
 import * as agentRunner from '../services/agent.runner'
 import { createActionItems } from '../services/agent.actions'
+import { localDate } from '../lib/local-date'
 
 const idSchema = z.string().min(1).max(100)
 
@@ -140,7 +141,9 @@ export const handleConfirmActions = (c: Context) =>
     const body = await validateBody(c, confirmActionsSchema)
     if (!body.ok) return body.response
     const db = prismaClient(c.env)
-    const created = await createActionItems(db, c.get('userId'), body.data.items)
+    const cf = (c.req.raw as Request & { cf?: { timezone?: string } }).cf
+    const today = localDate(cf?.timezone)
+    const created = await createActionItems(db, c.get('userId'), body.data.items, today)
     return ok(c, { created })
   })
 

@@ -3,6 +3,7 @@ import type { Env } from '../types'
 import { AppError } from '../lib/http'
 import { log } from '../lib/logger'
 import { decrypt } from '../lib/crypto'
+import { localDate } from '../lib/local-date'
 import { DEFAULT_BASE_URL, FALLBACK_MODEL, resolveBaseUrl } from '../lib/llm-providers'
 import {
   buildSystemPrompt,
@@ -184,14 +185,14 @@ async function writeOutput(
   aiText: string,
   agentName: string,
   draftOnly: boolean,
-  actions: PendingAction[]
+  actions: PendingAction[],
+  today: string
 ): Promise<WriteOutputResult> {
   const destinations = resolveOutputDestinations(outputTypes)
   const records: OutputRecord[] = []
   const consumed: PendingAction[] = []
   const proposed: PendingAction[] = []
   const wroteNotes = { value: false }
-  const today = new Date().toISOString().slice(0, 10)
   let proposedNote = false
 
   const writeNote = async (title: string, fallbackFrom?: OutputDestination) => {
@@ -496,7 +497,8 @@ export async function runAgent(
         explanation,
         agent.name,
         agent.draftOnly,
-        []
+        [],
+        localDate(timeZone)
       )
       await db.agentRun.update({
         where: { id: run.id },
@@ -555,7 +557,8 @@ export async function runAgent(
       cleanedText,
       agent.name,
       agent.draftOnly,
-      pendingActions
+      pendingActions,
+      localDate(timeZone)
     )
 
     await db.agentRun.update({
