@@ -15,7 +15,8 @@ export type { PendingAction, PendingActionKind }
 export async function createActionItems(
   db: PrismaClient,
   userId: string,
-  items: PendingAction[]
+  items: PendingAction[],
+  today: string
 ): Promise<Array<{ kind: PendingActionKind; id: string }>> {
   if (items.length === 0) return []
 
@@ -59,7 +60,6 @@ export async function createActionItems(
         continue
       }
 
-      const today = new Date().toISOString().slice(0, 10)
       const entry = await tx.diaryEntry.create({
         data: {
           userId,
