@@ -254,7 +254,8 @@ export async function exportAccount(db: PrismaClient, userId: string) {
     user: toSafeUser(user),
     tasks,
     appointments,
-    diaryEntries,
+    // The export needs no password, so hidden entries leave without their text.
+    diaryEntries: diaryEntries.map((entry) => (entry.hidden ? { ...entry, content: '' } : entry)),
     agents,
     agentMessages,
     modelKeys,
