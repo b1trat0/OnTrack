@@ -236,7 +236,8 @@ export async function handleStripeWebhook(
   try {
     await db.billingEvent.create({ data: { id: event.id, type: event.type } })
   } catch (error) {
-    if ((error as { code?: string }).code !== 'P2002') throw error
+    if ((error as { code?: string }).code === 'P2002') return
+    throw error
   }
 }
 
