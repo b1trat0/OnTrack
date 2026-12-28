@@ -6,8 +6,6 @@ const runnerSource = await readFile('apps/backend/src/services/agent.runner.ts',
 const actionsSource = await readFile('apps/backend/src/services/agent.actions.ts', 'utf8')
 const agentsServiceSource = await readFile('apps/backend/src/services/agents.service.ts', 'utf8')
 const agentsControllerSource = await readFile('apps/backend/src/controllers/agents.controller.ts', 'utf8')
-const toolsServiceSource = await readFile('apps/backend/src/services/tools.service.ts', 'utf8')
-const toolsControllerSource = await readFile('apps/backend/src/controllers/tools.controller.ts', 'utf8')
 const authServiceSource = await readFile('apps/backend/src/services/auth.service.ts', 'utf8')
 const authRouterSource = await readFile('apps/backend/src/routes/auth.router.ts', 'utf8')
 const backendIndexSource = await readFile('apps/backend/src/index.ts', 'utf8')
@@ -48,12 +46,6 @@ test('agent create and update accept a tools list', () => {
   assert.match(agentsServiceSource, /tools\?: string\[\]/)
   assert.match(agentsServiceSource, /assertValidTools\(tools\)/)
   assert.match(agentsServiceSource, /tx\.agentTool\.updateMany/)
-})
-
-test('tool routes are scoped to the authenticated owner', () => {
-  assert.match(toolsServiceSource, /async function findOwnedAgent\(db: Db, userId: string, agentId: string\)/)
-  assert.match(toolsControllerSource, /getAgentTools\(db, c\.get\('userId'\), agentId\)/)
-  assert.match(toolsControllerSource, /upsertAgentTool\(db, c\.get\('userId'\), agentId, toolName/)
 })
 
 test('signup hands the verification email to executionCtx.waitUntil', () => {

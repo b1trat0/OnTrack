@@ -673,14 +673,11 @@ Unknown or unset types are dropped rather than guessed; an agent whose set is em
 rejected by both the Zod body schema (`outputSchema`, `.min(1)`) and `updateAgent`, and
 creation falls back to `['message']` rather than storing a set that discards every run.
 
-### Templates / tools / messages (implemented)
+### Templates / messages (implemented)
 
 | Method | Path                              | Body / Query                   | Returns                                   |
 | ------ | --------------------------------- | ------------------------------ | ----------------------------------------- |
 | GET    | `/api/templates`                  | —                              | `{ data: AgentTemplate[] }` (seeds upsert on first hit) |
-| GET    | `/api/tools/available`            | -                              | `{ data: ToolDefinition[] }` (2 runnable tools, grouped by category) |
-| GET    | `/api/tools/agents/:id/tools`     | —                              | `{ data: AgentTool[] }`                   |
-| PATCH  | `/api/tools/agents/:id/tools/:toolName` | `{ enabled?, config? }`   | `{ data: AgentTool }` (upsert)            |
 | GET    | `/api/agents/messages`            | `?offset&limit&unread=`        | `{ data: { messages, hasMore, unreadCount } }` |
 | PATCH  | `/api/agents/messages/:id`        | `{ read: true }`               | `{ data: AgentMessage }`                  |
 | DELETE | `/api/agents/messages/:id`        | —                              | `204`                                     |

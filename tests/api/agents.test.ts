@@ -33,10 +33,8 @@ describe('agents API', () => {
     })
     expect(updated.status).toBe(200)
 
-    const tools = await request(`/api/tools/agents/${agent.id}/tools`, {
-      token: session.accessToken,
-    })
-    const rows = (await tools.json()).data
+    const reloaded = await request(`/api/agents/${agent.id}`, { token: session.accessToken })
+    const rows = (await reloaded.json()).data.tools
     expect(rows.find((row: { toolName: string }) => row.toolName === 'email_read').enabled).toBe(true)
     expect(rows.find((row: { toolName: string }) => row.toolName === 'news_read').enabled).toBe(false)
   })
@@ -51,10 +49,8 @@ describe('agents API', () => {
     })
     const agent = (await created.json()).data
 
-    const tools = await request(`/api/tools/agents/${agent.id}/tools`, {
-      token: stranger.session.accessToken,
-    })
-    expect(tools.status).toBe(404)
+    const read = await request(`/api/agents/${agent.id}`, { token: stranger.session.accessToken })
+    expect(read.status).toBe(404)
 
     const edit = await request(`/api/agents/${agent.id}`, {
       method: 'PATCH',
