@@ -391,26 +391,6 @@ export async function runAgent(
   monthStart.setUTCDate(1)
   monthStart.setUTCHours(0, 0, 0, 0)
 
-  const [todayCount, monthlyUsage] = await Promise.all([
-    db.agentRun.count({
-      where: { userId, startedAt: { gte: dayStart } },
-    }),
-    db.agentRun.aggregate({
-      where: { userId, startedAt: { gte: monthStart } },
-      _sum: { tokensUsed: true },
-    }),
-  ])
-  if (todayCount >= entitlements.dailyRuns) {
-    throw new AppError('RATE_LIMIT', `Daily run limit reached (${entitlements.dailyRuns}).`, 429)
-  }
-  if ((monthlyUsage._sum.tokensUsed ?? 0) >= entitlements.monthlyTokens) {
-    throw new AppError(
-      'BUDGET_EXCEEDED',
-      `Monthly token budget reached (${entitlements.monthlyTokens.toLocaleString()} tokens).`,
-      429
-    )
-  }
-
   const agent = await db.agent.findFirst({
     where: { id: agentId, userId },
     include: { modelKey: true, tools: true },
@@ -464,15 +444,39 @@ export async function runAgent(
 
   let run: { id: string }
   try {
-    run = await db.agentRun.create({
-      data: {
-        userId,
-        agentId,
-        status: 'running',
-        lockKey: agentId,
-        startedAt: new Date(),
-        inputSnap: JSON.stringify({ agentId, model, sources: agent.sources }),
-      },
+    // Check the quota and claim a slot in one step: the per-user lock stops runs
+    // on different agents from all passing the check together.
+    run = await db.$transaction(async (tx) => {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`runs:${userId}`}))`
+      const todayCount = await tx.agentRun.count({
+        where: { userId, startedAt: { gte: dayStart } },
+      })
+      if (todayCount >= entitlements.dailyRuns) {
+        throw new AppError('RATE_LIMIT', `Daily run limit reached (${entitlements.dailyRuns}).`, 429)
+      }
+      const monthly = await tx.agentRun.aggregate({
+        where: { userId, startedAt: { gte: monthStart } },
+        _sum: { tokensUsed: true },
+      })
+      if ((monthly._sum.tokensUsed ?? 0) >= entitlements.monthlyTokens) {
+        throw new AppError(
+          'BUDGET_EXCEEDED',
+          `Monthly token budget reached (${entitlements.monthlyTokens.toLocaleString()} tokens).`,
+          429
+        )
+      }
+      return tx.agentRun.create({
+        data: {
+          userId,
+          agentId,
+          status: 'running',
+          lockKey: agentId,
+          startedAt: new Date(),
+          // Reserved until the real count replaces it.
+          tokensUsed: agent.maxTokens,
+          inputSnap: JSON.stringify({ agentId, model, sources: agent.sources }),
+        },
+      })
     })
   } catch (error) {
     if ((error as { code?: string }).code === 'P2002') {
@@ -481,6 +485,7 @@ export async function runAgent(
     throw error
   }
   runningAgents.add(agentId)
+  let spentTokens = 0
 
   try {
     const contextData = await gatherContext(db, userId, agentId, agent.sources, env)
@@ -502,7 +507,7 @@ export async function runAgent(
       )
       await db.agentRun.update({
         where: { id: run.id },
-        data: { status: 'success', outputSnap: explanation, finishedAt: new Date(), lockKey: null },
+        data: { status: 'success', outputSnap: explanation, tokensUsed: 0, finishedAt: new Date(), lockKey: null },
       })
       await db.agent.update({
         where: { id: agentId },
@@ -545,6 +550,7 @@ export async function runAgent(
 
     const aiText = result.text || JSON.stringify(result.object || '')
     const tokensUsed = ((result.usage.inputTokens ?? 0) + (result.usage.outputTokens ?? 0))
+    spentTokens = tokensUsed
 
     const pendingActions = parseActionItems(aiText)
     const cleanedText = stripActionLines(aiText)
@@ -616,6 +622,8 @@ export async function runAgent(
         error: errorMsg,
         finishedAt: new Date(),
         lockKey: null,
+        // Keep what the model call cost even if saving the output failed.
+        tokensUsed: spentTokens,
       },
     })
 

@@ -224,7 +224,7 @@ export type AgentRunGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
 export type AgentRunGroupByOutputType = {
   id: string
   userId: string
-  agentId: string
+  agentId: string | null
   status: string
   lockKey: string | null
   inputSnap: string | null
@@ -262,7 +262,7 @@ export type AgentRunWhereInput = {
   NOT?: Prisma.AgentRunWhereInput | Prisma.AgentRunWhereInput[]
   id?: Prisma.StringFilter<"AgentRun"> | string
   userId?: Prisma.StringFilter<"AgentRun"> | string
-  agentId?: Prisma.StringFilter<"AgentRun"> | string
+  agentId?: Prisma.StringNullableFilter<"AgentRun"> | string | null
   status?: Prisma.StringFilter<"AgentRun"> | string
   lockKey?: Prisma.StringNullableFilter<"AgentRun"> | string | null
   inputSnap?: Prisma.StringNullableFilter<"AgentRun"> | string | null
@@ -273,13 +273,13 @@ export type AgentRunWhereInput = {
   startedAt?: Prisma.DateTimeFilter<"AgentRun"> | Date | string
   finishedAt?: Prisma.DateTimeNullableFilter<"AgentRun"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  agent?: Prisma.XOR<Prisma.AgentScalarRelationFilter, Prisma.AgentWhereInput>
+  agent?: Prisma.XOR<Prisma.AgentNullableScalarRelationFilter, Prisma.AgentWhereInput> | null
 }
 
 export type AgentRunOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  agentId?: Prisma.SortOrder
+  agentId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   lockKey?: Prisma.SortOrderInput | Prisma.SortOrder
   inputSnap?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -300,7 +300,7 @@ export type AgentRunWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.AgentRunWhereInput[]
   NOT?: Prisma.AgentRunWhereInput | Prisma.AgentRunWhereInput[]
   userId?: Prisma.StringFilter<"AgentRun"> | string
-  agentId?: Prisma.StringFilter<"AgentRun"> | string
+  agentId?: Prisma.StringNullableFilter<"AgentRun"> | string | null
   status?: Prisma.StringFilter<"AgentRun"> | string
   inputSnap?: Prisma.StringNullableFilter<"AgentRun"> | string | null
   outputSnap?: Prisma.StringNullableFilter<"AgentRun"> | string | null
@@ -310,13 +310,13 @@ export type AgentRunWhereUniqueInput = Prisma.AtLeast<{
   startedAt?: Prisma.DateTimeFilter<"AgentRun"> | Date | string
   finishedAt?: Prisma.DateTimeNullableFilter<"AgentRun"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  agent?: Prisma.XOR<Prisma.AgentScalarRelationFilter, Prisma.AgentWhereInput>
+  agent?: Prisma.XOR<Prisma.AgentNullableScalarRelationFilter, Prisma.AgentWhereInput> | null
 }, "id" | "lockKey">
 
 export type AgentRunOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  agentId?: Prisma.SortOrder
+  agentId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   lockKey?: Prisma.SortOrderInput | Prisma.SortOrder
   inputSnap?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -339,7 +339,7 @@ export type AgentRunScalarWhereWithAggregatesInput = {
   NOT?: Prisma.AgentRunScalarWhereWithAggregatesInput | Prisma.AgentRunScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"AgentRun"> | string
   userId?: Prisma.StringWithAggregatesFilter<"AgentRun"> | string
-  agentId?: Prisma.StringWithAggregatesFilter<"AgentRun"> | string
+  agentId?: Prisma.StringNullableWithAggregatesFilter<"AgentRun"> | string | null
   status?: Prisma.StringWithAggregatesFilter<"AgentRun"> | string
   lockKey?: Prisma.StringNullableWithAggregatesFilter<"AgentRun"> | string | null
   inputSnap?: Prisma.StringNullableWithAggregatesFilter<"AgentRun"> | string | null
@@ -363,13 +363,13 @@ export type AgentRunCreateInput = {
   startedAt?: Date | string
   finishedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutAgentRunsInput
-  agent: Prisma.AgentCreateNestedOneWithoutRunsInput
+  agent?: Prisma.AgentCreateNestedOneWithoutRunsInput
 }
 
 export type AgentRunUncheckedCreateInput = {
   id?: string
   userId: string
-  agentId: string
+  agentId?: string | null
   status?: string
   lockKey?: string | null
   inputSnap?: string | null
@@ -393,13 +393,13 @@ export type AgentRunUpdateInput = {
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   finishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutAgentRunsNestedInput
-  agent?: Prisma.AgentUpdateOneRequiredWithoutRunsNestedInput
+  agent?: Prisma.AgentUpdateOneWithoutRunsNestedInput
 }
 
 export type AgentRunUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  agentId?: Prisma.StringFieldUpdateOperationsInput | string
+  agentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   lockKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -414,7 +414,7 @@ export type AgentRunUncheckedUpdateInput = {
 export type AgentRunCreateManyInput = {
   id?: string
   userId: string
-  agentId: string
+  agentId?: string | null
   status?: string
   lockKey?: string | null
   inputSnap?: string | null
@@ -442,7 +442,7 @@ export type AgentRunUpdateManyMutationInput = {
 export type AgentRunUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  agentId?: Prisma.StringFieldUpdateOperationsInput | string
+  agentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   lockKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -612,12 +612,12 @@ export type AgentRunCreateWithoutUserInput = {
   error?: string | null
   startedAt?: Date | string
   finishedAt?: Date | string | null
-  agent: Prisma.AgentCreateNestedOneWithoutRunsInput
+  agent?: Prisma.AgentCreateNestedOneWithoutRunsInput
 }
 
 export type AgentRunUncheckedCreateWithoutUserInput = {
   id?: string
-  agentId: string
+  agentId?: string | null
   status?: string
   lockKey?: string | null
   inputSnap?: string | null
@@ -661,7 +661,7 @@ export type AgentRunScalarWhereInput = {
   NOT?: Prisma.AgentRunScalarWhereInput | Prisma.AgentRunScalarWhereInput[]
   id?: Prisma.StringFilter<"AgentRun"> | string
   userId?: Prisma.StringFilter<"AgentRun"> | string
-  agentId?: Prisma.StringFilter<"AgentRun"> | string
+  agentId?: Prisma.StringNullableFilter<"AgentRun"> | string | null
   status?: Prisma.StringFilter<"AgentRun"> | string
   lockKey?: Prisma.StringNullableFilter<"AgentRun"> | string | null
   inputSnap?: Prisma.StringNullableFilter<"AgentRun"> | string | null
@@ -729,7 +729,7 @@ export type AgentRunUpdateManyWithWhereWithoutAgentInput = {
 
 export type AgentRunCreateManyUserInput = {
   id?: string
-  agentId: string
+  agentId?: string | null
   status?: string
   lockKey?: string | null
   inputSnap?: string | null
@@ -752,12 +752,12 @@ export type AgentRunUpdateWithoutUserInput = {
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   finishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  agent?: Prisma.AgentUpdateOneRequiredWithoutRunsNestedInput
+  agent?: Prisma.AgentUpdateOneWithoutRunsNestedInput
 }
 
 export type AgentRunUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  agentId?: Prisma.StringFieldUpdateOperationsInput | string
+  agentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   lockKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -771,7 +771,7 @@ export type AgentRunUncheckedUpdateWithoutUserInput = {
 
 export type AgentRunUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  agentId?: Prisma.StringFieldUpdateOperationsInput | string
+  agentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   lockKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inputSnap?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -855,7 +855,7 @@ export type AgentRunSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   startedAt?: boolean
   finishedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  agent?: boolean | Prisma.AgentDefaultArgs<ExtArgs>
+  agent?: boolean | Prisma.AgentRun$agentArgs<ExtArgs>
 }, ExtArgs["result"]["agentRun"]>
 
 export type AgentRunSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -872,7 +872,7 @@ export type AgentRunSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   startedAt?: boolean
   finishedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  agent?: boolean | Prisma.AgentDefaultArgs<ExtArgs>
+  agent?: boolean | Prisma.AgentRun$agentArgs<ExtArgs>
 }, ExtArgs["result"]["agentRun"]>
 
 export type AgentRunSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -889,7 +889,7 @@ export type AgentRunSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   startedAt?: boolean
   finishedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  agent?: boolean | Prisma.AgentDefaultArgs<ExtArgs>
+  agent?: boolean | Prisma.AgentRun$agentArgs<ExtArgs>
 }, ExtArgs["result"]["agentRun"]>
 
 export type AgentRunSelectScalar = {
@@ -910,27 +910,30 @@ export type AgentRunSelectScalar = {
 export type AgentRunOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "agentId" | "status" | "lockKey" | "inputSnap" | "outputSnap" | "toolCalls" | "tokensUsed" | "error" | "startedAt" | "finishedAt", ExtArgs["result"]["agentRun"]>
 export type AgentRunInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  agent?: boolean | Prisma.AgentDefaultArgs<ExtArgs>
+  agent?: boolean | Prisma.AgentRun$agentArgs<ExtArgs>
 }
 export type AgentRunIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  agent?: boolean | Prisma.AgentDefaultArgs<ExtArgs>
+  agent?: boolean | Prisma.AgentRun$agentArgs<ExtArgs>
 }
 export type AgentRunIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  agent?: boolean | Prisma.AgentDefaultArgs<ExtArgs>
+  agent?: boolean | Prisma.AgentRun$agentArgs<ExtArgs>
 }
 
 export type $AgentRunPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "AgentRun"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
-    agent: Prisma.$AgentPayload<ExtArgs>
+    agent: Prisma.$AgentPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
-    agentId: string
+    /**
+     * Null once the agent is deleted; the run still counts towards usage.
+     */
+    agentId: string | null
     status: string
     /**
      * Set to the agent id while a run is in flight; null once finished. Unique,
@@ -1339,7 +1342,7 @@ readonly fields: AgentRunFieldRefs;
 export interface Prisma__AgentRunClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  agent<T extends Prisma.AgentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AgentDefaultArgs<ExtArgs>>): Prisma.Prisma__AgentClient<runtime.Types.Result.GetResult<Prisma.$AgentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  agent<T extends Prisma.AgentRun$agentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AgentRun$agentArgs<ExtArgs>>): Prisma.Prisma__AgentClient<runtime.Types.Result.GetResult<Prisma.$AgentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1779,6 +1782,25 @@ export type AgentRunDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many AgentRuns to delete.
    */
   limit?: number
+}
+
+/**
+ * AgentRun.agent
+ */
+export type AgentRun$agentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Agent
+   */
+  select?: Prisma.AgentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Agent
+   */
+  omit?: Prisma.AgentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AgentInclude<ExtArgs> | null
+  where?: Prisma.AgentWhereInput
 }
 
 /**
