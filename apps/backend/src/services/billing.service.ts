@@ -282,3 +282,19 @@ async function applyStripeEvent(
     }
   }
 }
+
+/** Deleting the Stripe customer cancels every subscription it holds. */
+export async function deleteBillingCustomer(
+  db: PrismaClient,
+  userId: string,
+  env: Env
+): Promise<void> {
+  const row = await db.subscription.findUnique({ where: { userId } })
+  if (!row?.customerId) return
+  try {
+    await stripeClient(env).customers.del(row.customerId)
+  } catch (error) {
+    // Already gone at Stripe: nothing left to bill.
+    if ((error as { code?: string }).code !== 'resource_missing') throw error
+  }
+}

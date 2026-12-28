@@ -128,7 +128,7 @@ export const handleDeleteAccount = (c: Context) =>
     const body = await validateBody(c, deleteAccountSchema)
     if (!body.ok) return body.response
     const db = prismaClient(c.env)
-    await authService.deleteAccount(db, c.get('userId'), body.data.password)
+    await authService.deleteAccount(db, c.get('userId'), body.data.password, c.env)
   })
 
 export const handleVerifyEmail = (c: Context) =>

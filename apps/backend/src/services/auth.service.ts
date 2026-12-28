@@ -6,6 +6,9 @@ import { signAccessToken } from '../lib/jwt'
 import { digestToken, randomToken } from '../lib/tokens'
 import { createEmailSender, createEmailLinkBuilder, passwordResetEmailHtml, verificationEmailHtml } from './email.service'
 import { seedDefaultAgents } from './seed.service'
+import { deleteBillingCustomer } from './billing.service'
+import { disconnectGmail } from './integrations.service'
+import type { Env } from '../types'
 
 export const ACCESS_TOKEN_TTL_MS = 15 * 60 * 1000
 export const REFRESH_TOKEN_TTL_MS = 30 * 24 * 60 * 60 * 1000
@@ -262,16 +265,23 @@ export async function exportAccount(db: PrismaClient, userId: string) {
   }
 }
 
-/** Deletes the account and every related row. Requires the current password. */
+/**
+ * Deletes the account and every related row. Requires the current password.
+ * Billing stops first: if Stripe fails, the account stays so nobody pays for a
+ * login that no longer exists.
+ */
 export async function deleteAccount(
   db: PrismaClient,
   userId: string,
-  password: string
+  password: string,
+  env: Env
 ): Promise<void> {
   const user = await db.user.findUnique({ where: { id: userId } })
   if (!user) throw new AppError('UNAUTHORIZED', 'Not authenticated.', 401)
   const valid = await compare(password, user.passwordHash)
   if (!valid) throw new AppError('INVALID_PASSWORD', 'Password is incorrect.', 403)
+  await deleteBillingCustomer(db, userId, env)
+  await disconnectGmail(db, userId, env)
   await db.user.delete({ where: { id: userId } })
 }
 

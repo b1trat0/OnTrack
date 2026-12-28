@@ -522,7 +522,7 @@ verification or reset link.
 | POST   | `/api/auth/signout`            | — (auth)                           | `204`; revokes refresh token |
 | GET    | `/api/auth/me`                 | — (auth)                           | `{ data: user }`             |
 | PATCH  | `/api/auth/me`                 | `{ name?, avatarUrl? }` (auth)     | `{ data: user }`             |
-| DELETE | `/api/auth/me`                 | `{ password }` (auth)              | `204`; deletes the account and all related rows |
+| DELETE | `/api/auth/me`                 | `{ password }` (auth)              | `204`; deletes the Stripe customer (stops billing), revokes Gmail, then removes the account and all related rows; fails if Stripe does |
 | GET    | `/api/auth/export`             | — (auth)                           | `{ data: { exportedAt, user, tasks, appointments, diaryEntries, agents, agentMessages, modelKeys } }`; hidden diary entries have `content: ""` |
 | PATCH  | `/api/auth/password`           | `{ currentPassword, newPassword }`(auth) | `204`; revokes session |
 | POST   | `/api/auth/forgot-password`    | `{ email }`                        | `{ data: { message } }` (always benign) |
