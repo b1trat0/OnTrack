@@ -24,4 +24,6 @@ execSync('npx prisma generate --schema prisma/schema.test.prisma', {
   cwd: 'apps/backend',
   stdio: 'inherit',
   shell: true,
+  // Generating needs a URL to load the config but never connects. CI has no .env.
+  env: { DATABASE_URL: 'postgresql://unused@localhost/unused', ...process.env },
 })
